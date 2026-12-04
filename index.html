@@ -14,6 +14,7 @@
 
   <script src="js/nav.js" defer></script>
   <script src="js/slider.js" defer></script>
+  <script src="js/lamps.js" defer></script>
 </head>
 <body>
   <!-- Sprite ikon (currentColor) – wygenerowany z assets/icons/*.svg -->
@@ -141,10 +142,30 @@
                    width="1920" height="1072"
                    fetchpriority="high"
                    alt="Trzy lampy SOLLUX w kolorach terakoty, beżu i oliwki unoszące się nad skałą">
+              <!-- Lampy: klik = światło, ruch kursora = lekkie wychylenie (lamps.js) -->
               <div class="hero__lamps" data-lamps>
-                <img class="lamp lamp--beige" src="assets/img/lamp-1.png" width="372" height="419" alt="">
-                <img class="lamp lamp--olive" src="assets/img/lamp-2.png" width="470" height="428" alt="">
-                <img class="lamp lamp--terracotta" src="assets/img/lamp-3.png" width="423" height="393" alt="">
+                <span class="lamp-beam lamp-beam--beige" aria-hidden="true" data-beam="beige"></span>
+                <span class="lamp-beam lamp-beam--olive" aria-hidden="true" data-beam="olive"></span>
+                <span class="lamp-beam lamp-beam--terracotta" aria-hidden="true" data-beam="terracotta"></span>
+
+                <button class="lamp lamp--beige" type="button" aria-pressed="false" aria-label="Światło lampy beżowej" data-lamp="beige" data-depth="0.8">
+                  <span class="lamp__sway" data-lamp-sway>
+                    <img class="lamp__img" src="assets/img/lamp-1.png" width="372" height="419" alt="">
+                    <span class="lamp__glow"></span>
+                  </span>
+                </button>
+                <button class="lamp lamp--olive" type="button" aria-pressed="false" aria-label="Światło lampy oliwkowej" data-lamp="olive" data-depth="0.6">
+                  <span class="lamp__sway" data-lamp-sway>
+                    <img class="lamp__img" src="assets/img/lamp-2.png" width="470" height="428" alt="">
+                    <span class="lamp__glow"></span>
+                  </span>
+                </button>
+                <button class="lamp lamp--terracotta" type="button" aria-pressed="false" aria-label="Światło lampy terakotowej" data-lamp="terracotta" data-depth="1">
+                  <span class="lamp__sway" data-lamp-sway>
+                    <img class="lamp__img" src="assets/img/lamp-3.png" width="423" height="393" alt="">
+                    <span class="lamp__glow"></span>
+                  </span>
+                </button>
               </div>
             </div>
           </div>

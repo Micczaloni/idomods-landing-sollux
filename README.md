@@ -32,6 +32,7 @@ css/
 js/               zwykłe skrypty z defer, bez modułów ES (działają z file://)
   nav.js          menu mobilne: otwieranie/zamykanie, Esc, pułapka fokusu
   slider.js       slider hero: autoplay, pauza, klawiatura, swipe, segmenty
+  lamps.js        lampy w hero: włączanie światła, wychylenie za kursorem
 assets/
   fonts/          Red Hat Display 500/700 (woff2, latin + latin-ext) + OFL.txt
   icons/          ikony i logotypy SVG wyeksportowane z Figmy
@@ -62,6 +63,11 @@ assets/
 - **Hero na mobile (< 768 px).** Przy `cover` na pionowym ekranie widać tylko środkową lampę. Dlatego scena ma tam 160vw szerokości i jest przyklejona do góry. To największa szerokość, przy której cała grupa lamp mieści się na ekranie. Pod sceną tło przechodzi w kolor skały, a tekst leży na ciemnym tle.
 - **Obrazy hero** mają warianty 960, 1440 i 1920 px. `sizes` odpowiada rzeczywistej szerokości sceny (160vw na mobile, przy ekranach węższych niż 16:9 wysokość · 16/9), a wybór wariantu zostaje przeglądarce.
 - **Lampy w hero** leżą razem z tłem w jednej scenie 16:9. Scena skaluje się jak `cover` (jednostki container query `cqw` i `cqh`), a lampy są pozycjonowane w % według wycinków z Figmy, więc przy dowolnych proporcjach ekranu trafiają w tło.
+- **Animacja lamp** (komentarz „pokaż kreatywność”):
+  - Klik, tap albo Enter/Spacja włącza światło: zapala się soczewka i pada ciepła wiązka (`mix-blend-mode: screen`) na tło i skałę. Przy kliknięciu lampa krótko się wychyla.
+  - Lampy lekko podążają za kursorem, każda z inną głębią. Wygładzanie działa w `requestAnimationFrame`, a pętla chodzi tylko wtedy, gdy lampy są w ruchu.
+  - Lampy z Figmy są wtopione w zdjęcie tła, a w projekcie nie ma tła bez nich. Nakładki mają więc stałe `scale(1.03)`, a ruch (do ±5 px i ±1,2°) mieści się w tym zapasie. Dzięki temu lampy z tła nie wyglądają spod spodu, co sprawdziłem na zrzutach przy skrajnym wychyleniu.
+  - Lampy to przyciski z `aria-pressed`. Przy `prefers-reduced-motion` nie ma wychylania, a światło nadal działa. Najechanie na lampę wstrzymuje autoplay.
 
 ## Assety i licencje
 

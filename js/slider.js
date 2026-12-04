@@ -87,7 +87,7 @@
   // Hover tylko nad treścią i kontrolkami – hero zajmuje cały ekran,
   // więc pauza na hover całej sekcji praktycznie wyłączałaby autoplay
   var hoverZones = root.querySelectorAll(
-    ".hero__copy, .hero__cta, .hero__arrow, .hero__controls, .hero__badge"
+    ".hero__copy, .hero__cta, .hero__arrow, .hero__controls, .hero__badge, .lamp"
   );
   Array.prototype.forEach.call(hoverZones, function (el) {
     el.addEventListener("pointerenter", function (e) {

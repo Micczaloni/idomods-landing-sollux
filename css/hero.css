@@ -81,28 +81,165 @@
   inset: 0;
 }
 
-/* Pozycje = cropTransform lamp z Figmy (ułamki obrazu 1920×1080) */
+/* =========================================================
+   Lampy (komentarz „Lampy w hero”: kreatywna animacja)
+   - pozycje = cropTransform lamp z Figmy (ułamki obrazu 1920×1080)
+   - nakładki leżą dokładnie na lampach wtopionych w tło; stałe
+     scale(1.03) daje ~1.5% zapasu na krawędziach, więc wychylenie
+     za kursorem (lamps.js, maks. ±5 px / ±1.2°) nie odsłania lamp z tła
+   - światło: poświata soczewki + wiązka (mix-blend-mode: screen);
+     animowane wyłącznie opacity i transform
+   ========================================================= */
 .lamp {
   position: absolute;
-  height: auto;
+  z-index: 1;
+  display: block;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .lamp--beige {
+  --lens-x: 58%;
+  --lens-y: 66%;
+  --lens-rot: -8deg;
+
   left: 39.583%;
   top: 7.870%;
   width: 19.375%;
 }
 
 .lamp--olive {
+  --lens-x: 20%;
+  --lens-y: 79.5%;
+  --lens-rot: 28deg;
+
   left: 56.042%;
   top: 30.741%;
   width: 24.479%;
 }
 
 .lamp--terracotta {
+  --lens-x: 55.5%;
+  --lens-y: 71%;
+  --lens-rot: -10deg;
+
   left: 21.771%;
   top: 40.185%;
   width: 22.031%;
+}
+
+/* Warstwa sterowana z JS (wychylenie za kursorem) */
+.lamp__sway {
+  position: relative;
+  display: block;
+  will-change: transform;
+}
+
+.lamp__img {
+  width: 100%;
+  height: auto;
+  transform: scale(1.03);
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lamp:hover .lamp__img {
+    transform: scale(1.06);
+  }
+}
+
+/* Krótkie wychylenie po kliknięciu (skala bez zmian = brak „ducha” w tle) */
+.lamp.is-swinging .lamp__img {
+  animation: lamp-swing var(--t-slow) var(--ease-out);
+}
+
+@keyframes lamp-swing {
+  0%   { transform: scale(1.06) rotate(0deg); }
+  30%  { transform: scale(1.06) rotate(-2deg); }
+  60%  { transform: scale(1.06) rotate(1.2deg); }
+  100% { transform: scale(1.06) rotate(0deg); }
+}
+
+/* Poświata soczewki */
+.lamp__glow {
+  position: absolute;
+  left: var(--lens-x);
+  top: var(--lens-y);
+  width: 44%;
+  aspect-ratio: 1.55;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 250, 235, 1),
+    rgba(255, 228, 170, 0.85) 45%,
+    rgba(255, 200, 120, 0)
+  );
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--lens-rot)) scale(0.6);
+  transition:
+    opacity var(--t-fade) var(--ease),
+    transform var(--t-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.lamp.is-on .lamp__glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--lens-rot)) scale(1);
+}
+
+/* Wiązka światła – w układzie sceny, od soczewki w kierunku świecenia */
+.lamp-beam {
+  position: absolute;
+  z-index: 0;
+  width: 26%;
+  height: 60%;
+  /* elipsa mieści się w boksie i zanika do 0 przed krawędzią – bez przycinania */
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 0%,
+    rgba(255, 226, 170, 0.6),
+    rgba(255, 210, 150, 0.28) 30%,
+    rgba(255, 196, 128, 0.1) 60%,
+    rgba(255, 190, 120, 0) 92%
+  );
+  /* miękki start przy soczewce – bez ostrej górnej krawędzi boksu */
+  -webkit-mask-image: linear-gradient(transparent, #000 14%);
+  mask-image: linear-gradient(transparent, #000 14%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(var(--beam-rot)) scaleY(0.7);
+  transition:
+    opacity var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.lamp-beam.is-on {
+  opacity: 1;
+  transform: translateX(-50%) rotate(var(--beam-rot)) scaleY(1);
+}
+
+/* Punkt startu = soczewka w % sceny */
+.lamp-beam--beige {
+  --beam-rot: -18deg;
+
+  left: 50.82%;
+  top: 33.48%;
+}
+
+.lamp-beam--olive {
+  --beam-rot: 32deg;
+
+  left: 60.94%;
+  top: 62.25%;
+}
+
+.lamp-beam--terracotta {
+  --beam-rot: -22deg;
+
+  left: 33.99%;
+  top: 66.02%;
 }
 
 /* ---------- Treść ---------- */
