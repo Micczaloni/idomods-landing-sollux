@@ -218,9 +218,10 @@
   line-height: var(--lh-base);
 }
 
-/* Strzałka tylko dekoracyjna – menu rozwijane nie są zaprojektowane */
+/* Strzałka tylko dekoracyjna i tylko na desktopie – menu rozwijane
+   nie są zaprojektowane, w panelu nie sugerujemy podmenu */
 .main-nav__chevron {
-  transform: rotate(-90deg);
+  display: none;
 }
 
 .menu-panel__cta {
@@ -340,7 +341,7 @@ body.is-menu-locked {
   }
 
   .main-nav__chevron {
-    transform: none;
+    display: block;
   }
 
   .search {

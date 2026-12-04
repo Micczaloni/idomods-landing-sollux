@@ -26,10 +26,25 @@
     );
   }
 
+  // Semantyka dialogu tylko na czas otwarcia (mobile/tablet).
+  // Na desktopie panel ma display: contents i nie może być dialogiem.
+  function setDialogSemantics(on) {
+    if (on) {
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-label", "Menu");
+    } else {
+      panel.removeAttribute("role");
+      panel.removeAttribute("aria-modal");
+      panel.removeAttribute("aria-label");
+    }
+  }
+
   function setOpen(open) {
     if (open === isOpen) return;
     isOpen = open;
 
+    setDialogSemantics(open);
     panel.classList.toggle("is-open", open);
     header.classList.toggle("is-menu-open", open);
     if (backdrop) backdrop.classList.toggle("is-visible", open);
@@ -91,6 +106,7 @@
   function onBreakpoint(e) {
     if (e.matches && isOpen) {
       isOpen = false;
+      setDialogSemantics(false);
       panel.classList.remove("is-open");
       header.classList.remove("is-menu-open");
       if (backdrop) backdrop.classList.remove("is-visible");
