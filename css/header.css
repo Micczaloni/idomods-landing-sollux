@@ -61,12 +61,15 @@
   }
 }
 
+/* Figma: przy 1920 treść navbaru ma 1600 px (po 160 px marginesu) */
 .site-header__bar {
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--sp-8);
-  padding: var(--sp-16);
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--sp-16) var(--gutter);
 }
 
 /* ---------- Logo ---------- */

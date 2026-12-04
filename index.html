@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/hero.css">
 
   <script src="js/nav.js" defer></script>
+  <script src="js/slider.js" defer></script>
 </head>
 <body>
   <!-- Sprite ikon (currentColor) – wygenerowany z assets/icons/*.svg -->
@@ -119,9 +120,73 @@
   </header>
 
   <main id="main">
-    <!-- TYMCZASOWE tło hero, żeby było widać biały navbar. Pełny hero/slider w kroku 2. -->
-    <section class="hero" aria-label="Baner">
-      <img class="hero__temp-bg" src="assets/img/hero-lamps-1920.jpg" srcset="assets/img/hero-lamps-960.jpg 960w, assets/img/hero-lamps-1920.jpg 1920w" sizes="100vw" width="1920" height="1072" alt="">
+    <!-- ================= HERO / SLIDER ================= -->
+    <section class="hero" aria-roledescription="karuzela" aria-label="Bestsellery SOLLUX" data-slider>
+      <!-- Slajdy: zmienia się tylko tło, tekst i CTA są wspólne (jedno h1) -->
+      <div class="hero__slides" aria-live="off" data-slides>
+        <div class="hero__slide is-active" role="group" aria-roledescription="slajd" aria-label="1 z 2" data-slide>
+          <!-- Scena 16:9 skalowana jak cover: tło i lampy w jednym układzie współrzędnych (%) -->
+          <div class="hero__stage">
+            <div class="hero__media">
+              <img class="hero__bg"
+                   src="assets/img/hero-lamps-1920.jpg"
+                   srcset="assets/img/hero-lamps-960.jpg 960w, assets/img/hero-lamps-1920.jpg 1920w"
+                   sizes="(max-width: 767px) 320px, 100vw"
+                   width="1920" height="1072"
+                   fetchpriority="high"
+                   alt="Trzy lampy SOLLUX w kolorach terakoty, beżu i oliwki unoszące się nad skałą">
+              <div class="hero__lamps" data-lamps>
+                <img class="lamp lamp--beige" src="assets/img/lamp-1.png" width="372" height="419" alt="">
+                <img class="lamp lamp--olive" src="assets/img/lamp-2.png" width="470" height="428" alt="">
+                <img class="lamp lamp--terracotta" src="assets/img/lamp-3.png" width="423" height="393" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__slide" role="group" aria-roledescription="slajd" aria-label="2 z 2" aria-hidden="true" inert data-slide>
+          <div class="hero__media">
+            <img class="hero__bg hero__bg--cover"
+                 src="assets/img/hero-interior-1920.jpg"
+                 srcset="assets/img/hero-interior-960.jpg 960w, assets/img/hero-interior-1920.jpg 1920w"
+                 sizes="(max-width: 767px) 320px, 100vw"
+                 width="1920" height="1080"
+                 fetchpriority="low"
+                 alt="Wnętrze z granatowymi lampami sufitowymi SOLLUX nad zabudową i zielonymi roślinami">
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Bestsellery SOLLUX</p>
+          <h1 class="hero__title">Kolor i forma<br> w nowym świetle</h1>
+        </div>
+        <a class="btn btn--accent hero__cta" href="#">Sprawdź bestsellery</a>
+      </div>
+
+      <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Poprzedni slajd" data-slider-prev>
+        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      </button>
+      <button class="hero__arrow hero__arrow--next" type="button" aria-label="Następny slajd" data-slider-next>
+        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </button>
+
+      <div class="hero__progress" role="group" aria-label="Wybór slajdu">
+        <button class="hero__dot is-current" type="button" aria-label="Slajd 1" aria-current="true" data-slide-to="0">
+          <span class="hero__track"><span class="hero__fill"></span></span>
+        </button>
+        <button class="hero__dot" type="button" aria-label="Slajd 2" data-slide-to="1">
+          <span class="hero__track"><span class="hero__fill"></span></span>
+        </button>
+      </div>
+
+      <p class="hero__badge">
+        <span class="hero__rating"><span class="visually-hidden">Ocena </span>4.8<span class="visually-hidden"> na 5</span>
+          <img src="assets/icons/star.svg" width="20" height="20" alt="">
+        </span>
+        Uwielbiany przez klientów
+      </p>
     </section>
     <!-- Krok 4: value props -->
     <!-- Krok 5: kafelki -->

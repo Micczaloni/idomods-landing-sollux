@@ -28,9 +28,10 @@ css/
   variables.css   tokeny: kolory, typografia, odstępy, promienie, czasy animacji
   base.css        @font-face, reset, dostępność, przyciski
   header.css      navbar, hover-stan biały, panel menu mobilnego
-  hero.css        hero (w trakcie)
+  hero.css        hero: scena 16:9 (tło + lampy), slajdy, progress, badge
 js/               zwykłe skrypty z defer, bez modułów ES (działają z file://)
   nav.js          menu mobilne: otwieranie/zamykanie, Esc, pułapka fokusu
+  slider.js       slider hero: autoplay, pauza, klawiatura, swipe, segmenty
 assets/
   fonts/          Red Hat Display 500/700 (woff2, latin + latin-ext) + OFL.txt
   icons/          ikony i logotypy SVG wyeksportowane z Figmy
@@ -43,6 +44,8 @@ assets/
 - **Menu rozwijane** (Lampy, Kolory, Pomieszczenia) nie są zaprojektowane w Figmie. Są zwykłymi linkami, a strzałka jest tylko dekoracją.
 - Linki bez docelowych adresów mają `href="#"`.
 - **Navbar:** poniżej 1280 px linki i wyszukiwarka (na mobile) są w panelu off-canvas pod hamburgerem. Od 1280 px linki wracają do paska, a od 1600 px odstępy i etykieta „Stwórz swoją lampę” są jak w Figmie. Ikony headera są w inline'owym sprite SVG (`<symbol>` + `<use>`), żeby dziedziczyły `currentColor` przy zmianie koloru na hover.
+- **Slider hero:** ma 2 slajdy (lampy na skale i wnętrze). Tekst i CTA są wspólne (jedno `h1`), a crossfade dotyczy tylko tła. Kolejny slajd włącza `animationend` paska progressu, więc pauza (hover nad treścią i kontrolkami, fokus z klawiatury, hero poza ekranem) zatrzymuje jednocześnie pasek i zmianę slajdu. Przy `prefers-reduced-motion` autoplay jest wyłączony.
+- **Lampy w hero** leżą razem z tłem w jednej scenie 16:9. Scena skaluje się jak `cover` (jednostki container query `cqw` i `cqh`), a lampy są pozycjonowane w % według wycinków z Figmy, więc przy dowolnych proporcjach ekranu trafiają w tło.
 
 ## Assety i licencje
 

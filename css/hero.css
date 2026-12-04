@@ -1,18 +1,276 @@
 /* =========================================================
-   Hero – TYMCZASOWE tło (krok 1), żeby było widać navbar.
-   Pełny hero ze sliderem i lampami powstanie w kroku 2–3.
+   Hero / slider
+   Figma: 1920×1080, tekst wyśrodkowany w pionie w kontenerze 1600,
+   strzałki 48 px po bokach (72 px od krawędzi), progress 2×64×2 px
+   na dole, badge Trustmate w prawym dolnym rogu.
+   Komentarz „Slider”: autoplay 3 s, crossfade 600 ms ease-in-out,
+   scale obrazu 1.05 → 1 (800 ms ease-out), żółty progress liniowo 3 s.
    ========================================================= */
+
 .hero {
+  --hero-arrow-x: clamp(16px, 3.75vw, 72px); /* 72 px przy 1920 */
+
   position: relative;
   height: 100svh;
-  min-height: 560px;
+  min-height: 600px;
   max-height: 1080px;
   overflow: hidden;
-  background: #7a4a2c;
+  color: var(--c-white);
+  background: #b8754a; /* kolor tła zdjęcia, zanim się wczyta */
+  container-type: size; /* jednostki cqw/cqh dla sceny */
+  touch-action: pan-y;  /* swipe w poziomie obsługuje JS, pionowy scroll zostaje */
 }
 
-.hero__temp-bg {
+/* ---------- Slajdy ---------- */
+.hero__slides,
+.hero__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slide {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--t-fade) var(--ease);
+}
+
+.hero__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.05);
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+.hero__slide.is-active .hero__media {
+  transform: scale(1);
+}
+
+/* Slajd wychodzący: reset skali dopiero po zakończeniu crossfade'u */
+.hero__slide:not(.is-active) .hero__media {
+  transition: transform 0s linear var(--t-fade);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* ---------- Scena 16:9 (tło + lampy) ----------
+   Ma proporcje ramki hero z Figmy i skaluje się jak cover:
+   szerokość = max(szerokość hero, wysokość hero · 16/9).
+   Lampy są pozycjonowane w % sceny, więc zawsze trafiają w tło. */
+.hero__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+
+.hero__lamps {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pozycje = cropTransform lamp z Figmy (ułamki obrazu 1920×1080) */
+.lamp {
+  position: absolute;
+  height: auto;
+}
+
+.lamp--beige {
+  left: 39.583%;
+  top: 7.870%;
+  width: 19.375%;
+}
+
+.lamp--olive {
+  left: 56.042%;
+  top: 30.741%;
+  width: 24.479%;
+}
+
+.lamp--terracotta {
+  left: 21.771%;
+  top: 40.185%;
+  width: 22.031%;
+}
+
+/* ---------- Treść ---------- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--sp-24);
+  height: 100%;
+  padding: var(--sp-96) var(--gutter) 136px;
+  pointer-events: none; /* klik przechodzi do lamp pod spodem */
+}
+
+.hero__copy,
+.hero__cta {
+  pointer-events: auto;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+}
+
+.hero__eyebrow {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-base);
+}
+
+.hero__title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+}
+
+/* ---------- Strzałki ---------- */
+.hero__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-pill);
+  background: var(--c-glass-20);
+  color: var(--c-border);
+  translate: 0 -50%;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.hero__arrow:hover {
+  background: var(--c-glass-40);
+}
+
+.hero__arrow--prev {
+  left: var(--hero-arrow-x);
+}
+
+.hero__arrow--next {
+  right: var(--hero-arrow-x);
+}
+
+/* ---------- Progress (klikalne segmenty) ---------- */
+.hero__progress {
+  position: absolute;
+  bottom: var(--sp-16);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: var(--sp-4);
+  translate: -50% 0;
+}
+
+.hero__dot {
+  display: block;
+  width: 64px;
+  padding: var(--sp-16) 0; /* obszar kliknięcia 64×34, pasek 2 px */
+}
+
+.hero__track {
+  position: relative;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: var(--c-progress-idle);
+}
+
+.hero__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hero__dot.is-done .hero__fill,
+.hero__dot.is-current .hero__fill {
+  transform: scaleX(1);
+}
+
+/* Autoplay: pasek wypełnia się liniowo; animationend przełącza slajd (slider.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero.is-autoplay .hero__dot.is-current .hero__fill {
+    animation: hero-progress var(--slide-delay) linear forwards;
+  }
+
+  .hero.is-paused .hero__dot.is-current .hero__fill {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ---------- Badge Trustmate ---------- */
+.hero__badge {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 72px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--sp-24);
+  border-radius: var(--r-pill);
+  background: var(--c-glass-40);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+}
+
+.hero__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+/* =========================================================
+   ≥ 768 – strzałki, tekst wyśrodkowany w pionie
+   ========================================================= */
+@media (min-width: 768px) {
+  .hero__arrow {
+    display: inline-flex;
+  }
+
+  /* Tekst zaczyna się za strzałką; przy 1920 daje to x = 160 jak w Figmie */
+  .hero__content {
+    --hero-text-x: calc(var(--hero-arrow-x) + 48px + 24px);
+
+    justify-content: center;
+    gap: var(--sp-32);
+    max-width: calc(var(--container) + 2 * var(--hero-text-x));
+    margin-inline: auto;
+    padding: var(--sp-64) var(--hero-text-x);
+  }
+
+  .hero__badge {
+    left: auto;
+    right: var(--hero-arrow-x);
+    bottom: 34px;
+  }
 }
