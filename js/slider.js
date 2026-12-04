@@ -13,6 +13,26 @@
   var root = document.querySelector("[data-slider]");
   if (!root) return;
 
+  /* Obrazy spoza pierwszego kadru (slajd 2, nakładki lamp – piksel w piksel
+     takie jak tło) dostają placeholder 1×1, a właściwe pliki ładują się po
+     zdarzeniu load, żeby nie zabierały pasma obrazowi LCP. */
+  function loadDeferred() {
+    var imgs = root.querySelectorAll("img[data-defer-src]");
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.dataset.deferSrcset) img.srcset = img.dataset.deferSrcset;
+      img.src = img.dataset.deferSrc;
+      img.removeAttribute("data-defer-src");
+      img.removeAttribute("data-defer-srcset");
+    }
+  }
+
+  if (document.readyState === "complete") {
+    loadDeferred();
+  } else {
+    window.addEventListener("load", loadDeferred);
+  }
+
   var slides = root.querySelectorAll("[data-slide]");
   var dots = root.querySelectorAll("[data-slide-to]");
   var live = root.querySelector("[data-slides]");
