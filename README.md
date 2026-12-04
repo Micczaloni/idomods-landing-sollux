@@ -29,6 +29,7 @@ css/
   base.css        @font-face, reset, dostępność, przyciski
   header.css      navbar, hover-stan biały, panel menu mobilnego
   hero.css        hero: scena 16:9 (tło + lampy), slajdy, progress, badge
+  values.css      value props (5 korzyści)
 js/               zwykłe skrypty z defer, bez modułów ES (działają z file://)
   nav.js          menu mobilne: otwieranie/zamykanie, Esc, pułapka fokusu
   slider.js       slider hero: autoplay, pauza, klawiatura, swipe, segmenty

@@ -1,0 +1,83 @@
+/* =========================================================
+   Value props
+   Figma: sekcja padding 86/16, 5 kolumn w kontenerze 1600, gap 32;
+   element: padding 16, ikona 32, gap 24; tytuł 21/700, podpis 14/500.
+   Mobile-first (interpretacja): < 768 lista z ikoną po lewej,
+   ≥ 768 3 kolumny, ≥ 1024 5 kolumn jak w Figmie.
+   ========================================================= */
+
+.benefits {
+  padding: var(--sp-48) var(--gutter) var(--sp-24);
+  background: var(--c-white);
+}
+
+.benefits__list {
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  padding: var(--sp-12) 0;
+}
+
+.benefit__icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.benefit__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.benefit__title {
+  color: var(--c-ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+}
+
+.benefit__text {
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-base);
+}
+
+/* ≥ 768 – kolumny, ikona nad tekstem */
+@media (min-width: 768px) {
+  .benefits {
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-32);
+  }
+
+  .benefits__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-32) var(--sp-24);
+  }
+
+  .benefit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-24);
+    padding: var(--sp-16);
+  }
+}
+
+/* ≥ 1024 – 5 kolumn jak w Figmie */
+@media (min-width: 1024px) {
+  .benefits {
+    padding-top: var(--sp-86);
+    padding-bottom: 0;
+  }
+
+  .benefits__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-32);
+  }
+}
