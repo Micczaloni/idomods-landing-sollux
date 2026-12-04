@@ -11,6 +11,7 @@
   --c-ink: #101011;            /* nagłówki, przyciski kafelków */
   --c-text: #1e1e1e;           /* tekst stopki, tekst na żółtym CTA */
   --c-accent: #f2bf25;         /* CTA hero, aktywny segment progressu */
+  --c-accent-hover: #f6cf5a;   /* uzupełnienie: hover żółtego CTA (brak w Figmie) */
   --c-border: #e7e7e7;
   --c-progress-idle: rgba(231, 231, 231, 0.5);
   --c-btn-hover: #4a4a4a;      /* komentarz „Kafelki” */
