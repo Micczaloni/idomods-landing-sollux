@@ -31,10 +31,12 @@ css/
   hero.css        hero: scena 16:9 (tło + lampy), slajdy, progress, badge
   values.css      value props (5 korzyści)
   tiles.css       kafelki: siatka 648/936, mockupy, hover
+  shader.css      sekcja shader: gradient zastępczy, canvas, treść
 js/               zwykłe skrypty z defer, bez modułów ES (działają z file://)
   nav.js          menu mobilne: otwieranie/zamykanie, Esc, pułapka fokusu
   slider.js       slider hero: autoplay, pauza, klawiatura, swipe, segmenty
   lamps.js        lampy w hero: włączanie światła, wychylenie za kursorem
+  shader.js       animacja WebGL w sekcji shader (proceduralna, bez tekstur)
 assets/
   fonts/          Red Hat Display 500/700 (woff2, latin + latin-ext) + OFL.txt
   icons/          ikony i logotypy SVG wyeksportowane z Figmy
@@ -71,6 +73,24 @@ assets/
   - Lampy z Figmy są wtopione w zdjęcie tła, a w projekcie nie ma tła bez nich. Nakładki mają więc stałe `scale(1.03)`, a ruch (do ±5 px i ±1,2°) mieści się w tym zapasie. Dzięki temu lampy z tła nie wyglądają spod spodu, co sprawdziłem na zrzutach przy skrajnym wychyleniu.
   - Lampy to przyciski z `aria-pressed`. Przy `prefers-reduced-motion` nie ma wychylania, a światło nadal działa. Najechanie na lampę wstrzymuje autoplay.
 - **Kafelki:** od 1280 px układ jest jak w Figmie (siatka `648fr 272fr 648fr`, rzędy 648 | 936 i 936 | 648, wysokość proporcjonalna do kontenera). Poniżej 1280 px mockup jest nad tekstem: 1 kolumna, a od 768 px 2 kolumny. Przy 2 kolumnach układ z Figmy dawałby kafelki za niskie na tytuł i przycisk. Mockupy są pozycjonowane w % boksu o proporcjach kafelka z Figmy. Hover (powiększenie obrazu i szary przycisk) działa tylko przy `(hover: hover)`, a ten sam stan daje fokus z klawiatury. Cały kafelek jest klikalny przez rozciągnięty link CTA.
+- **Sekcja shader** („Twoje wnętrze zasługuje na wyjątkowe światło”). W Figmie jest tylko raster, więc treść została z niego odczytana, a animacja odtwarza jego wygląd: ciemna góra `#111111` i ukośne złote pasy u dołu.
+  - Animacja to czysty WebGL bez bibliotek. Fragment shader liczy fale proceduralnie (bez tekstur), bo tekstura z pliku przy `file://` byłaby zasobem cross-origin, a Chrome by jej nie wczytał.
+  - Pętla trwa 24 s i nie ma cięcia. Czas trafia do shadera tylko jako faza 2π·t/24 s, a każda funkcja czasu używa całkowitej wielokrotności tej fazy, więc koniec pętli pokrywa się z początkiem.
+  - Wydajność:
+    - render tylko wtedy, gdy sekcja jest na ekranie (`IntersectionObserver`) i karta jest widoczna (`visibilitychange`);
+    - WebGL startuje dopiero przy pierwszym pokazaniu sekcji;
+    - `devicePixelRatio` jest ograniczony do 1,5, a precyzja to `mediump`;
+    - po przerwie animacja rusza od miejsca zatrzymania, bez skoku.
+  - Rezerwa: tło sekcji to zawsze gradient CSS zbliżony do rastra, a canvas pojawia się nad nim dopiero po udanym starcie WebGL. Przy braku WebGL, przy `prefers-reduced-motion` i po utracie kontekstu (`webglcontextlost`) widać sam gradient. Po `webglcontextrestored` animacja startuje ponownie.
+  - **Przyciemnienie pod tekstem** (miękki `radial-gradient`, maks. 60% `#111`) to świadome odstępstwo, jak w hero. Bez niego jasne pasy przechodziły pod podpis 16 px i na węższych ekranach kontrast spadał do ok. 3:1. Pomiar objął 8 klatek co 3 s (cała pętla), piksele tła w prostokątach linii tekstu, najgorszy wynik:
+
+    | widok | tytuł, biały (duży tekst, wymagane 3:1) | podpis `#E7E7E7` 16 px (wymagane 4,5:1) |
+    |---|---|---|
+    | 1920 | **17,02** | **8,71** |
+    | 1366 | **16,44** | **7,89** |
+    | 768 | **15,85** | **7,15** |
+    | 375 | **13,79** | **6,73** |
+    | gradient CSS (1920 / 375) | **17,41** / **17,41** | **12,02** / **10,23** |
 
 ## Dostępność – znane problemy
 
@@ -81,4 +101,4 @@ assets/
 ## Assety i licencje
 
 - **Font:** Red Hat Display, licencja SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). Pliki woff2 pochodzą z google-webfonts-helper (gwfh.mranftl.com, czyli pliki Google Fonts). Licencja pochodzi z oficjalnego repozytorium [RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont).
-- **Grafiki i ikony** zostały wyeksportowane z udostępnionego projektu Figma. Zdjęcia hero i kafelka THORO zostały jednorazowo przeskalowane i zapisane jako JPG (hero w wersjach 960 i 1920 px dla `srcset`).
+- **Grafiki i ikony** zostały wyeksportowane z udostępnionego projektu Figma. Zdjęcia hero i kafelka THORO zostały jednorazowo przeskalowane i zapisane jako JPG (hero w wersjach 960, 1440 i 1920 px dla `srcset`).

@@ -13,10 +13,12 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/values.css">
   <link rel="stylesheet" href="css/tiles.css">
+  <link rel="stylesheet" href="css/shader.css">
 
   <script src="js/nav.js" defer></script>
   <script src="js/slider.js" defer></script>
   <script src="js/lamps.js" defer></script>
+  <script src="js/shader.js" defer></script>
 </head>
 <body>
   <!-- Sprite ikon (currentColor) – wygenerowany z assets/icons/*.svg -->
@@ -328,7 +330,15 @@
         </ul>
       </div>
     </section>
-    <!-- Krok 6: sekcja shader -->
+    <!-- Sekcja shader: animacja WebGL (shader.js), tekst i przycisk statyczne -->
+    <section class="spotlight" aria-labelledby="spotlight-title" data-shader>
+      <canvas class="spotlight__canvas" aria-hidden="true"></canvas>
+      <div class="spotlight__content">
+        <h2 class="spotlight__title" id="spotlight-title">Twoje wnętrze zasługuje na wyjątkowe światło</h2>
+        <a class="btn btn--accent spotlight__cta" href="#">Kup teraz</a>
+        <p class="spotlight__note">Od 119 zł na oficjalnej stronie producenta SOLLUX</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

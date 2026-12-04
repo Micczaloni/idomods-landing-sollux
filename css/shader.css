@@ -1,0 +1,91 @@
+/* =========================================================
+   Sekcja shader („Twoje wnętrze zasługuje na wyjątkowe światło”)
+   Figma (#1:707): tylko raster 1920×835 – ciemne tło #111 u góry,
+   ukośne złote fale u dołu; tekst i przycisk statyczne, wyśrodkowane.
+   Komentarz: WebGL, płynna pętla 20–30 s.
+
+   Tło sekcji to zawsze gradient CSS zbliżony do rastra. Canvas
+   z animacją pojawia się dopiero, gdy shader.js uruchomi WebGL
+   (klasa .is-webgl). Brak WebGL, utrata kontekstu albo
+   prefers-reduced-motion → zostaje sam gradient.
+   ========================================================= */
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(30rem, 43.5vw, 52.1875rem); /* 480 → 835 */
+  padding: var(--sp-64) var(--gutter);
+  overflow: hidden;
+  background-color: var(--c-shader-dark);
+  /* przyciemnienie pod tekstem + ciemna góra + ukośne pasy światła */
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(17, 17, 17, 0.55), rgba(17, 17, 17, 0) 100%),
+    linear-gradient(180deg, #111111 30%, rgba(17, 17, 17, 0) 95%),
+    linear-gradient(40deg,
+      #3a301a 0%,
+      #e3af27 14%,
+      #6b571e 30%,
+      #9d7c22 48%,
+      #2e2818 70%,
+      #8a6e22 86%,
+      #2e2818 100%);
+  color: var(--c-white);
+  text-align: center;
+}
+
+.spotlight__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--t-fade) var(--ease);
+}
+
+.spotlight.is-webgl .spotlight__canvas {
+  opacity: 1;
+}
+
+.spotlight__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 46rem; /* łamanie jak w Figmie: „…zasługuje na / wyjątkowe światło” */
+}
+
+/* Miękkie przyciemnienie pod tekstem – idzie za treścią na każdej
+   szerokości (jasne pasy animacji nie schodzą pod podpis) */
+.spotlight__content::before {
+  content: "";
+  position: absolute;
+  inset: -6rem -10rem;
+  z-index: -1;
+  background: radial-gradient(closest-side,
+    rgba(17, 17, 17, 0.6) 40%,
+    rgba(17, 17, 17, 0.4) 65%,
+    rgba(17, 17, 17, 0.15) 85%,
+    rgba(17, 17, 17, 0));
+  pointer-events: none;
+}
+
+.spotlight__title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+}
+
+.spotlight__cta {
+  margin-top: var(--sp-32);
+}
+
+.spotlight__note {
+  max-width: 14rem;
+  margin-top: var(--sp-24);
+  color: var(--c-border);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+}
