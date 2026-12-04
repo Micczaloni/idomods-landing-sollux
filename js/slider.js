@@ -18,6 +18,7 @@
   var live = root.querySelector("[data-slides]");
   var prevBtn = root.querySelector("[data-slider-prev]");
   var nextBtn = root.querySelector("[data-slider-next]");
+  var pauseBtn = root.querySelector("[data-slider-pause]");
   var count = slides.length;
   if (count < 2) return;
 
@@ -86,7 +87,7 @@
   // Hover tylko nad treścią i kontrolkami – hero zajmuje cały ekran,
   // więc pauza na hover całej sekcji praktycznie wyłączałaby autoplay
   var hoverZones = root.querySelectorAll(
-    ".hero__copy, .hero__cta, .hero__arrow, .hero__progress, .hero__badge"
+    ".hero__copy, .hero__cta, .hero__arrow, .hero__controls, .hero__badge"
   );
   Array.prototype.forEach.call(hoverZones, function (el) {
     el.addEventListener("pointerenter", function (e) {
@@ -167,9 +168,32 @@
     startX = null;
   });
 
+  // Przycisk pauzy (WCAG 2.2.2) – pauza użytkownika trwa do ponownego kliknięcia
+  function setUserPaused(on) {
+    setPaused("user", on);
+    root.classList.toggle("is-user-paused", on);
+    pauseBtn.setAttribute(
+      "aria-label",
+      on ? "Wznów automatyczne przewijanie" : "Wstrzymaj automatyczne przewijanie"
+    );
+  }
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", function () {
+      setUserPaused(!pauseReasons.user);
+    });
+  }
+
+  // Bez autoplay (reduced motion) przycisk pauzy nie ma czego zatrzymywać
+  function syncPauseButton() {
+    if (pauseBtn) pauseBtn.hidden = reducedMotion.matches;
+  }
+
   function onMotionChange() {
+    syncPauseButton();
     restartProgress();
   }
+  syncPauseButton();
   if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", onMotionChange);
   else if (reducedMotion.addListener) reducedMotion.addListener(onMotionChange);
 

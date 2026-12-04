@@ -42,6 +42,12 @@
     <symbol id="i-menu" viewBox="0 0 24 24">
       <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M8 5h2.5v14H8zM13.5 5H16v14h-2.5z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z" fill="currentColor"/>
+    </symbol>
     <symbol id="i-close" viewBox="0 0 24 24">
       <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </symbol>
@@ -124,14 +130,14 @@
     <section class="hero" aria-roledescription="karuzela" aria-label="Bestsellery SOLLUX" data-slider>
       <!-- Slajdy: zmienia się tylko tło, tekst i CTA są wspólne (jedno h1) -->
       <div class="hero__slides" aria-live="off" data-slides>
-        <div class="hero__slide is-active" role="group" aria-roledescription="slajd" aria-label="1 z 2" data-slide>
+        <div class="hero__slide hero__slide--stage is-active" role="group" aria-roledescription="slajd" aria-label="1 z 2" data-slide>
           <!-- Scena 16:9 skalowana jak cover: tło i lampy w jednym układzie współrzędnych (%) -->
           <div class="hero__stage">
             <div class="hero__media">
               <img class="hero__bg"
                    src="assets/img/hero-lamps-1920.jpg"
-                   srcset="assets/img/hero-lamps-960.jpg 960w, assets/img/hero-lamps-1920.jpg 1920w"
-                   sizes="(max-width: 767px) 320px, 100vw"
+                   srcset="assets/img/hero-lamps-960.jpg 960w, assets/img/hero-lamps-1440.jpg 1440w, assets/img/hero-lamps-1920.jpg 1920w"
+                   sizes="(max-width: 767px) 160vw, (max-aspect-ratio: 16/9) calc(100vh * 16 / 9), 100vw"
                    width="1920" height="1072"
                    fetchpriority="high"
                    alt="Trzy lampy SOLLUX w kolorach terakoty, beżu i oliwki unoszące się nad skałą">
@@ -148,8 +154,8 @@
           <div class="hero__media">
             <img class="hero__bg hero__bg--cover"
                  src="assets/img/hero-interior-1920.jpg"
-                 srcset="assets/img/hero-interior-960.jpg 960w, assets/img/hero-interior-1920.jpg 1920w"
-                 sizes="(max-width: 767px) 320px, 100vw"
+                 srcset="assets/img/hero-interior-960.jpg 960w, assets/img/hero-interior-1440.jpg 1440w, assets/img/hero-interior-1920.jpg 1920w"
+                 sizes="(max-aspect-ratio: 16/9) calc(100vh * 16 / 9), 100vw"
                  width="1920" height="1080"
                  fetchpriority="low"
                  alt="Wnętrze z granatowymi lampami sufitowymi SOLLUX nad zabudową i zielonymi roślinami">
@@ -172,12 +178,19 @@
         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow-right"/></svg>
       </button>
 
-      <div class="hero__progress" role="group" aria-label="Wybór slajdu">
-        <button class="hero__dot is-current" type="button" aria-label="Slajd 1" aria-current="true" data-slide-to="0">
-          <span class="hero__track"><span class="hero__fill"></span></span>
-        </button>
-        <button class="hero__dot" type="button" aria-label="Slajd 2" data-slide-to="1">
-          <span class="hero__track"><span class="hero__fill"></span></span>
+      <div class="hero__controls">
+        <div class="hero__progress" role="group" aria-label="Wybór slajdu">
+          <button class="hero__dot is-current" type="button" aria-label="Slajd 1" aria-current="true" data-slide-to="0">
+            <span class="hero__track"><span class="hero__fill"></span></span>
+          </button>
+          <button class="hero__dot" type="button" aria-label="Slajd 2" data-slide-to="1">
+            <span class="hero__track"><span class="hero__fill"></span></span>
+          </button>
+        </div>
+        <!-- Pauza autoplay (WCAG 2.2.2) – świadome odstępstwo od Figmy -->
+        <button class="hero__pause" type="button" aria-label="Wstrzymaj automatyczne przewijanie" data-slider-pause>
+          <svg class="icon hero__pause-icon" width="16" height="16" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon hero__play-icon" width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>
         </button>
       </div>
 

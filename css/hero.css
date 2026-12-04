@@ -124,10 +124,34 @@
   pointer-events: auto;
 }
 
+.hero__cta {
+  position: relative; /* nad przyciemnieniem tekstu */
+}
+
 .hero__copy {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--sp-16);
+}
+
+/* Lokalne przyciemnienie pod tekstem (poza Figmą) – bez niego biały tekst
+   na jasnym tle zdjęć nie spełniał WCAG (wartości w README) */
+.hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -200px -320px;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(16, 16, 17, 0.5),
+    rgba(16, 16, 17, 0.44) 40%,
+    rgba(16, 16, 17, 0.22) 70%,
+    rgba(16, 16, 17, 0.07) 86%,
+    rgba(16, 16, 17, 0)
+  );
+  pointer-events: none;
 }
 
 .hero__eyebrow {
@@ -170,15 +194,52 @@
   right: var(--hero-arrow-x);
 }
 
-/* ---------- Progress (klikalne segmenty) ---------- */
-.hero__progress {
+/* ---------- Kontrolki: progress (wyśrodkowany jak w Figmie) + pauza obok ---------- */
+.hero__controls {
   position: absolute;
   bottom: var(--sp-16);
   left: 50%;
   z-index: 3;
+  translate: -50% 0;
+}
+
+.hero__progress {
   display: flex;
   gap: var(--sp-4);
-  translate: -50% 0;
+}
+
+/* Pauza autoplay (WCAG 2.2.2) – poza Figmą, styl jak strzałki */
+.hero__pause {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--sp-12));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--c-glass-20);
+  color: var(--c-border);
+  translate: 0 -50%;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.hero__pause:hover {
+  background: var(--c-glass-40);
+}
+
+.hero__pause[hidden] {
+  display: none;
+}
+
+.hero__play-icon,
+.hero.is-user-paused .hero__pause-icon {
+  display: none;
+}
+
+.hero.is-user-paused .hero__play-icon {
+  display: block;
 }
 
 .hero__dot {
@@ -247,6 +308,54 @@
   gap: var(--sp-2);
   font-size: var(--fs-h3);
   font-weight: var(--fw-bold);
+}
+
+/* =========================================================
+   < 768 – scena lamp skalowana do szerokości (opcja A)
+   Przy cover na portretowym ekranie widać tylko środkową lampę.
+   160vw to największa szerokość, przy której grupa lamp
+   (0.218–0.805 szerokości sceny) mieści się z ~5vw marginesu.
+   Nad sceną kolor górnej krawędzi zdjęcia, pod nią kolor skały –
+   tekst leży na ciemnym tle.
+   ========================================================= */
+@media (max-width: 767px) {
+  .hero__slide--stage {
+    --stage-top: 56px;
+
+    background:
+      linear-gradient(#9c6846, #9c6846) top / 100% calc(var(--stage-top) + 2px) no-repeat,
+      #2d1c12;
+  }
+
+  .hero__slide--stage .hero__stage {
+    top: var(--stage-top);
+    width: 160cqw;
+    overflow: hidden; /* scale 1.05 nie może wysunąć krawędzi zdjęcia */
+    translate: -50% 0;
+  }
+
+  /* Górna krawędź: płynne przejście z pasa koloru (bez szwu),
+     6% – kończy się nad beżową lampą (od 7.87% sceny) */
+  .hero__slide--stage .hero__stage::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto;
+    z-index: 1;
+    height: 6%;
+    background: linear-gradient(#9c6846, rgba(156, 104, 70, 0));
+    pointer-events: none;
+  }
+
+  /* Miękkie przejście dolnej krawędzi zdjęcia w kolor skały
+     (22% – kończy się poniżej oliwkowej lampy, która sięga 70% sceny) */
+  .hero__slide--stage .hero__stage::after {
+    content: "";
+    position: absolute;
+    inset: auto -1px -1px;
+    height: 22%;
+    background: linear-gradient(rgba(45, 28, 18, 0), #2d1c12);
+    pointer-events: none;
+  }
 }
 
 /* =========================================================

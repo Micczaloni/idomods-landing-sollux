@@ -45,6 +45,22 @@ assets/
 - Linki bez docelowych adresów mają `href="#"`.
 - **Navbar:** poniżej 1280 px linki i wyszukiwarka (na mobile) są w panelu off-canvas pod hamburgerem. Od 1280 px linki wracają do paska, a od 1600 px odstępy i etykieta „Stwórz swoją lampę” są jak w Figmie. Ikony headera są w inline'owym sprite SVG (`<symbol>` + `<use>`), żeby dziedziczyły `currentColor` przy zmianie koloru na hover.
 - **Slider hero:** ma 2 slajdy (lampy na skale i wnętrze). Tekst i CTA są wspólne (jedno `h1`), a crossfade dotyczy tylko tła. Kolejny slajd włącza `animationend` paska progressu, więc pauza (hover nad treścią i kontrolkami, fokus z klawiatury, hero poza ekranem) zatrzymuje jednocześnie pasek i zmianę slajdu. Przy `prefers-reduced-motion` autoplay jest wyłączony.
+- **Przycisk pauzy slidera to świadome odstępstwo od Figmy.** Autoplay rusza się dłużej niż 5 s, więc WCAG 2.2.2 wymaga mechanizmu zatrzymania. Pauza na hover i fokus tego nie spełnia, dlatego obok progressu jest przycisk pauza/play w stylu strzałek. Przy `prefers-reduced-motion` przycisk jest ukryty, bo autoplay i tak jest wyłączony.
+- **Przyciemnienie pod tekstem hero to świadome odstępstwo od Figmy.** Biały tekst na jasnych fragmentach zdjęć nie spełniał WCAG. Pod tekstem jest teraz miękki `radial-gradient` (maks. 50% czerni). Pomiar objął piksele tła w prostokątach linii tekstu. W tabeli jest najgorszy piksel (min), a w nawiasie 5. percentyl:
+
+  | widok | eyebrow 16 px (wymagane 4,5:1) przed → po | h1 (duży tekst, wymagane 3:1) przed → po |
+  |---|---|---|
+  | 1920, slajd 1 | 2,65 (2,68) → **5,76** (5,99) | 1,49 (2,18) → **4,38** (5,58) |
+  | 1920, slajd 2 | 4,36 (4,83) → **8,91** (9,46) | 1,39 (5,38) → **3,89** (10,29) |
+  | 1366, slajd 1 | 2,71 (2,78) → **6,11** (6,32) | 1,54 (2,16) → **4,61** (5,53) |
+  | 1366, slajd 2 | 1,73 (4,67) → **4,72** (9,12) | 1,66 (3,85) → **4,88** (8,28) |
+  | 768, slajd 1 | 2,20 (2,55) → **5,64** (6,29) | 1,48 (2,13) → **4,53** (5,53) |
+  | 768, slajd 2 | 2,43 (2,75) → **6,24** (6,74) | 1,85 (2,48) → **4,65** (6,17) |
+  | 375, slajd 1 | 16,32 → **17,56** | 16,32 → **17,56** |
+  | 375, slajd 2 | 1,76 (5,24) → **5,14** (10,20) | 2,18 (2,32) → **5,59** (5,96) |
+
+- **Hero na mobile (< 768 px).** Przy `cover` na pionowym ekranie widać tylko środkową lampę. Dlatego scena ma tam 160vw szerokości i jest przyklejona do góry. To największa szerokość, przy której cała grupa lamp mieści się na ekranie. Pod sceną tło przechodzi w kolor skały, a tekst leży na ciemnym tle.
+- **Obrazy hero** mają warianty 960, 1440 i 1920 px. `sizes` odpowiada rzeczywistej szerokości sceny (160vw na mobile, przy ekranach węższych niż 16:9 wysokość · 16/9), a wybór wariantu zostaje przeglądarce.
 - **Lampy w hero** leżą razem z tłem w jednej scenie 16:9. Scena skaluje się jak `cover` (jednostki container query `cqw` i `cqh`), a lampy są pozycjonowane w % według wycinków z Figmy, więc przy dowolnych proporcjach ekranu trafiają w tło.
 
 ## Assety i licencje
