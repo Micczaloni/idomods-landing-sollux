@@ -1,0 +1,379 @@
+/* =========================================================
+   Header / navbar
+   Figma: absolute na hero, padding 16, biały tekst.
+   Hover (komentarz „Menu”): tło transparent → #FFF, tekst/ikony/logo
+   biały → czarny, 250 ms ease-in-out, jednocześnie.
+
+   Breakpointy (mobile-first, interpretacja – makieta ma tylko 1920):
+   < 768   logo + konto + koszyk + hamburger; wyszukiwarka i linki w panelu
+   ≥ 768   dochodzi wyszukiwarka w pasku i konfigurator (sama ikona)
+   ≥ 1280  linki w pasku, panel znika
+   ≥ 1600  odstępy i etykieta konfiguratora jak w Figmie
+   ========================================================= */
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  color: var(--c-white);
+  transition: color var(--t-base) var(--ease);
+}
+
+/* Białe tło jako osobna warstwa – animujemy tylko opacity */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-white);
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease);
+  pointer-events: none;
+}
+
+.site-header:focus-within,
+.site-header.is-menu-open {
+  color: var(--c-ink);
+}
+
+.site-header:focus-within::before,
+.site-header.is-menu-open::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .site-header:hover {
+    color: var(--c-ink);
+  }
+
+  .site-header:hover::before {
+    opacity: 1;
+  }
+}
+
+.site-header__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-16);
+}
+
+/* ---------- Logo ---------- */
+.site-header__logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-right: auto;
+}
+
+.logo {
+  width: 112px;
+  height: 36px;
+}
+
+/* ---------- Przyciski-ikony ---------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  flex-shrink: 0;
+}
+
+.configurator-link {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  white-space: nowrap;
+}
+
+/* ---------- Wyszukiwarka ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  padding: var(--sp-12) var(--sp-16) var(--sp-12) var(--sp-24);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-base);
+}
+
+.search__input::placeholder {
+  color: currentColor;
+  opacity: 1;
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search:focus-within {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search__submit {
+  display: inline-flex;
+  padding: var(--sp-4);
+  margin: calc(var(--sp-4) * -1);
+  border-radius: var(--r-pill);
+}
+
+.search--bar {
+  display: none;
+}
+
+/* ---------- Panel menu (mobile / tablet) ---------- */
+.menu-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+  width: min(100%, 420px);
+  padding: var(--sp-16) var(--sp-24) var(--sp-32);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-white);
+  color: var(--c-ink);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--t-zoom) var(--ease),
+    visibility 0s linear var(--t-zoom);
+}
+
+.menu-panel.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--t-zoom) var(--ease), visibility 0s;
+}
+
+.menu-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: calc(var(--sp-12) * -1);
+}
+
+.menu-panel__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+.main-nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-16) 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-base);
+}
+
+/* Strzałka tylko dekoracyjna – menu rozwijane nie są zaprojektowane */
+.main-nav__chevron {
+  transform: rotate(-90deg);
+}
+
+.menu-panel__cta {
+  gap: 9px;
+  margin-top: auto;
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-menu) - 1);
+  background: var(--c-glass-40);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-zoom) var(--ease),
+    visibility 0s linear var(--t-zoom);
+}
+
+.menu-backdrop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-zoom) var(--ease), visibility 0s;
+}
+
+body.is-menu-locked {
+  overflow: hidden;
+}
+
+/* =========================================================
+   ≥ 768 – tablet
+   ========================================================= */
+@media (min-width: 768px) {
+  .site-header__bar {
+    gap: var(--sp-16);
+  }
+
+  .site-header__logo {
+    margin-right: 0;
+  }
+
+  .logo {
+    width: 150px;
+    height: 48px;
+  }
+
+  .search--bar {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .search--panel {
+    display: none;
+  }
+
+  .header-actions {
+    gap: var(--sp-8);
+  }
+
+  .configurator-link {
+    display: inline-flex;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+  }
+
+  .configurator-link__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   ≥ 1280 – desktop: linki w pasku, panel rozwiązany
+   ========================================================= */
+@media (min-width: 1280px) {
+  .site-header__bar {
+    gap: var(--sp-32);
+  }
+
+  /* display: contents nie zeruje dziedziczenia – kolor wraca do headera */
+  .menu-panel {
+    display: contents;
+    visibility: visible;
+    color: inherit;
+  }
+
+  .menu-panel__top,
+  .menu-panel__cta,
+  .menu-toggle,
+  .menu-backdrop {
+    display: none;
+  }
+
+  .main-nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-24);
+  }
+
+  .main-nav__link {
+    justify-content: flex-start;
+    padding: 0;
+    border: 0;
+    font-size: var(--fs-nav);
+    white-space: nowrap;
+  }
+
+  .main-nav__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .main-nav__chevron {
+    transform: none;
+  }
+
+  .search {
+    padding: var(--sp-16) var(--sp-24);
+  }
+}
+
+/* =========================================================
+   ≥ 1600 – wartości 1:1 z Figmy
+   ========================================================= */
+@media (min-width: 1600px) {
+  .site-header__bar {
+    gap: var(--sp-64);
+  }
+
+  .site-header__logo {
+    margin-right: 0;
+  }
+
+  .main-nav__list {
+    gap: var(--sp-32);
+  }
+
+  .configurator-link {
+    width: auto;
+    padding: 11px var(--sp-16);
+  }
+
+  .configurator-link__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
