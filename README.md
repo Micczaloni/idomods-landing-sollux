@@ -1,0 +1,45 @@
+# SOLLUX – landing page (zadanie rekrutacyjne IdoMods)
+
+Landing page zakodowany na podstawie projektu z Figmy, w czystym HTML, CSS i JavaScript. Nie ma builda ani zależności.
+
+> Projekt w trakcie realizacji. README zostanie uzupełnione na końcu (wyniki Lighthouse, opis interakcji).
+
+## Uruchomienie
+
+Wymagana jest tylko przeglądarka.
+
+**Opcja 1: bez serwera.** Otwórz plik `index.html` dwuklikiem. Strona działa z `file://`, bo skrypty są zwykłymi `<script defer>` (bez modułów ES), a fonty leżą w podkatalogu projektu.
+
+**Opcja 2: lokalny serwer**, jeśli wolisz `http://`. Wystarczy jedno z poniższych:
+
+```bash
+npx serve .
+# albo
+python -m http.server 8000
+```
+
+Potem otwórz adres podany w konsoli (np. `http://localhost:8000`).
+
+## Struktura
+
+```
+index.html
+css/
+  variables.css   tokeny: kolory, typografia, odstępy, promienie, czasy animacji
+  base.css        @font-face, reset, dostępność, przyciski
+assets/
+  fonts/          Red Hat Display 500/700 (woff2, latin + latin-ext) + OFL.txt
+  icons/          ikony i logotypy SVG wyeksportowane z Figmy
+  img/            zdjęcia (JPG) i grafiki z przezroczystością (PNG)
+```
+
+## Uwagi do realizacji
+
+- **RWD to moja interpretacja.** Makieta zawiera tylko widok desktop 1920 px. Widoki 375 / 768 / 1024 / 1280+ są zaprojektowane samodzielnie (mobile-first), z zachowaniem hierarchii i odstępów z desktopu.
+- **Menu rozwijane** (Lampy, Kolory, Pomieszczenia) nie są zaprojektowane w Figmie. Są zwykłymi linkami, a strzałka jest tylko dekoracją.
+- Linki bez docelowych adresów mają `href="#"`.
+
+## Assety i licencje
+
+- **Font:** Red Hat Display, licencja SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). Pliki woff2 pochodzą z google-webfonts-helper (gwfh.mranftl.com, czyli pliki Google Fonts). Licencja pochodzi z oficjalnego repozytorium [RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont).
+- **Grafiki i ikony** zostały wyeksportowane z udostępnionego projektu Figma. Zdjęcia hero i kafelka THORO zostały jednorazowo przeskalowane i zapisane jako JPG (hero w wersjach 960 i 1920 px dla `srcset`).

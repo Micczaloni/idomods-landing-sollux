@@ -1,0 +1,78 @@
+/* =========================================================
+   Design tokens – wartości z Figmy (desktop 1920 px).
+   Skalowanie na mniejszych ekranach (clamp) to interpretacja
+   autora – makieta zawiera tylko widok desktop.
+   ========================================================= */
+
+:root {
+  /* ---------- Kolory ---------- */
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-ink: #101011;            /* nagłówki, przyciski kafelków */
+  --c-text: #1e1e1e;           /* tekst stopki, tekst na żółtym CTA */
+  --c-accent: #f2bf25;         /* CTA hero, aktywny segment progressu */
+  --c-border: #e7e7e7;
+  --c-progress-idle: rgba(231, 231, 231, 0.5);
+  --c-btn-hover: #4a4a4a;      /* komentarz „Kafelki” */
+  --c-glass-20: rgba(16, 16, 17, 0.2);
+  --c-glass-40: rgba(16, 16, 17, 0.4);
+  --c-tile-blue: #72a3f3;
+  --c-tile-cream: #fdf8eb;
+  --c-tile-sand: #e8e4df;
+  --c-shader-dark: #111111;    /* odczytane z rastra sekcji shader */
+
+  /* ---------- Typografia ---------- */
+  --ff-base: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* rozmiary: mobile → desktop */
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);   /* 36 → 56 */
+  --fs-h2: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);     /* 24 → 32 */
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); /* 18 → 21 */
+  --fs-lead: 1rem;        /* 16 */
+  --fs-btn: 1rem;         /* 16 */
+  --fs-nav: 0.875rem;     /* 14 */
+  --fs-body: 0.875rem;    /* 14 */
+  --fs-small: 0.8125rem;  /* 13 */
+  --fs-xs: 0.75rem;       /* 12 */
+
+  --lh-tight: 1;
+  --lh-heading: 1.1;
+  --lh-base: 1.2;
+
+  /* ---------- Odstępy ---------- */
+  --sp-2: 0.125rem;
+  --sp-4: 0.25rem;
+  --sp-8: 0.5rem;
+  --sp-12: 0.75rem;
+  --sp-16: 1rem;
+  --sp-24: 1.5rem;
+  --sp-32: 2rem;
+  --sp-48: 3rem;
+  --sp-64: 4rem;
+  --sp-86: 5.375rem;
+  --sp-96: 6rem;
+
+  --gutter: var(--sp-16);       /* boczny padding strony */
+  --container: 100rem;          /* 1600 px – szerokość gridu kafelków */
+
+  /* ---------- Promienie ---------- */
+  --r-sm: 4px;
+  --r-lg: 24px;
+  --r-pill: 100px;
+
+  /* ---------- Ruch (komentarz „Zasady ogólne”) ---------- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --t-fast: 200ms;   /* hover przycisków */
+  --t-base: 250ms;   /* hover menu */
+  --t-zoom: 500ms;   /* powiększenie obrazu kafelka */
+  --t-fade: 600ms;   /* crossfade slidera */
+  --t-slow: 800ms;   /* scale obrazu slidera */
+  --slide-delay: 3000ms;
+
+  /* ---------- Warstwy ---------- */
+  --z-header: 100;
+  --z-menu: 200;
+}
