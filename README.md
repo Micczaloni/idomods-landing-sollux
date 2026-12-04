@@ -32,6 +32,7 @@ css/
   values.css      value props (5 korzyści)
   tiles.css       kafelki: siatka 648/936, mockupy, hover
   shader.css      sekcja shader: gradient zastępczy, canvas, treść
+  footer.css      stopka: akordeon na mobile, kolumny, płatności, nagrody, sklepy
 js/               zwykłe skrypty z defer, bez modułów ES (działają z file://)
   nav.js          menu mobilne: otwieranie/zamykanie, Esc, pułapka fokusu
   slider.js       slider hero: autoplay, pauza, klawiatura, swipe, segmenty
@@ -91,6 +92,16 @@ assets/
     | 768 | **15,85** | **7,15** |
     | 375 | **13,79** | **6,73** |
     | gradient CSS (1920 / 375) | **17,41** / **17,41** | **12,02** / **10,23** |
+- **Stopka:**
+  - Poniżej 768 px kolumny linków są akordeonem na `<details>`/`<summary>`, bez JS. Od 768 px są rozwinięte jako zwykłe kolumny: CSS odsłania treść zamkniętego `<details>` przez `::details-content { content-visibility: visible }`, a strzałka i klikanie nagłówka są wyłączone. Przeglądarka bez obsługi `::details-content` (starsza niż mniej więcej 2025) pokaże na szerszym ekranie zwinięte nagłówki, które nadal da się rozwinąć kliknięciem, więc żaden link nie znika.
+  - Od 1280 px układ jest jak w Figmie (logo po lewej, 5 kolumn po prawej). Od 1024 px panele „Płatności i dostawy”, „Nagrody” i „Nasze sklepy” stoją w rzędzie z pionowymi separatorami, a poniżej jeden pod drugim.
+  - Ikony social to linki z `aria-label` (nazwa serwisu), a flagi to linki z `aria-label` (nazwa kraju) i dekoracyjnym `alt=""`. Logo płatności i nagród mają `alt` z nazwą firmy lub wyróżnienia. Wszystkie obrazy stopki mają `width`/`height` i `loading="lazy"`.
+  - Telefon i e-mail to linki `tel:` i `mailto:`, a dane firmy są w `<address>`.
+  - Literówka z Figmy „Wpsółpraca” została poprawiona na „Współpraca”.
+- **Uzupełnienia projektu (hover).** Figma nie definiuje hovera dla tych elementów, a bez żadnej reakcji wyglądają na nieaktywne. Wszystkie działają tylko przy `(hover: hover)`:
+  - żółte CTA („Sprawdź bestsellery”, „Kup teraz”): tło rozjaśnia się z `#F2BF25` do `#F6CF5A` w 200 ms, jak przyciski kafelków; kontrast tekstu `#1E1E1E` rośnie przy tym do ok. 11,9:1;
+  - linki tekstowe w stopce: podkreślenie;
+  - przyciski social: jasnobeżowe tło koła (`#E8E4DF` z palety kafelków).
 
 ## Dostępność – znane problemy
 

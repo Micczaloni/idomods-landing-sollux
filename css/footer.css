@@ -1,0 +1,353 @@
+/* =========================================================
+   Stopka
+   Figma (#1:708, 1920): tło białe, tekst #1E1E1E.
+   Top: padding 96/16/64, logo 160×44 + 4 przyciski social 48 (gap 2),
+        5 kolumn linków (gap 96): nagłówek 13/700, linki 13/500, gap 24/14.
+   Bottom: linia #E7E7E7 u góry, 3 panele (padding 32, gap 24, separator
+        pionowy): płatności 43×24 (padding 6/7, gap 8), nagrody (gap 3),
+        flagi 24 w kółku 32 (gap 8).
+   Caption: padding 32/24, tekst 12/500, linia, logotypy IdoSell.
+
+   Mobile-first (interpretacja):
+   < 768   kolumny linków jako akordeon <details> (bez JS), panele jeden
+           pod drugim
+   ≥ 768   kolumny rozwinięte (::details-content), siatka 3 kolumn
+   ≥ 1024  panele w rzędzie z separatorami
+   ≥ 1280  logo i kolumny w jednym rzędzie jak w Figmie
+   ========================================================= */
+
+.site-footer {
+  background: var(--c-white);
+  color: var(--c-text);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .footer-col__links a:hover,
+  .footer-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* ---------- Top ---------- */
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-32);
+  padding: var(--sp-64) var(--gutter) 0;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-8);
+}
+
+.footer-social {
+  display: flex;
+  gap: var(--sp-2);
+  margin-left: -12px; /* ikona 24 w przycisku 48 – optycznie do krawędzi logo */
+}
+
+.footer-social__link {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .footer-social__link:hover {
+    background: var(--c-tile-sand);
+  }
+}
+
+/* ---------- Kolumny linków: akordeon ---------- */
+.footer-col {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.footer-col:first-child {
+  border-top: 1px solid var(--c-border);
+}
+
+.footer-col__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  min-height: 48px;
+  padding: var(--sp-12) 0;
+  font-weight: var(--fw-bold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.footer-col__title::-webkit-details-marker {
+  display: none;
+}
+
+.footer-col__chevron {
+  transition: transform var(--t-base) var(--ease);
+}
+
+.footer-col[open] .footer-col__chevron {
+  transform: rotate(180deg);
+}
+
+.footer-col__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-16);
+}
+
+/* link ~32 px wysokości – wygodny cel dotyku w akordeonie */
+.footer-col__links a {
+  display: inline-block;
+  padding: var(--sp-8) 0;
+}
+
+/* ---------- Bottom: panele ---------- */
+.footer-bottom {
+  display: grid;
+  padding: 0 var(--gutter) var(--sp-16);
+}
+
+.footer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+  padding: var(--sp-32) 0;
+  border-top: 1px solid var(--c-border);
+}
+
+/* < 768 dolna linia akordeonu oddziela już pierwszy panel */
+.footer-panel:first-child {
+  border-top: 0;
+}
+
+.footer-panel__title {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+}
+
+.footer-pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  max-width: 317px; /* 5 logo w rzędzie jak w Figmie */
+}
+
+.footer-pay li {
+  display: grid;
+  place-items: center;
+  padding: 6px 7px;
+  border-radius: var(--r-sm);
+}
+
+.footer-awards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  max-width: 294px; /* 3 nagrody w rzędzie jak w Figmie */
+}
+
+.footer-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+
+.footer-flags__link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+}
+
+.footer-flags__link img {
+  border-radius: var(--r-pill);
+}
+
+/* ---------- Caption ---------- */
+.footer-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  padding: var(--sp-32) var(--gutter);
+  font-size: var(--fs-xs);
+}
+
+.footer-caption__vat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-16);
+}
+
+.footer-caption__divider {
+  display: none;
+}
+
+.footer-caption__logos {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.footer-caption__logos img:last-child {
+  border-radius: 2px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8) var(--sp-24);
+  font-style: normal;
+}
+
+.footer-contact__tel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+}
+
+/* =========================================================
+   ≥ 768 – kolumny rozwinięte, bez akordeonu
+   ::details-content pokazuje treść zamkniętego <details> bez JS.
+   ========================================================= */
+@media (min-width: 768px) {
+  .footer-top {
+    padding-bottom: var(--sp-48);
+  }
+
+  .footer-panel:first-child {
+    border-top: 1px solid var(--c-border);
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-48) var(--sp-32);
+  }
+
+  .footer-col,
+  .footer-col:first-child {
+    border: 0;
+  }
+
+  .footer-col::details-content {
+    content-visibility: visible;
+  }
+
+  .footer-col__title {
+    min-height: 0;
+    padding: 0;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .footer-col__chevron {
+    display: none;
+  }
+
+  .footer-col__links {
+    gap: 14px;
+    padding: var(--sp-24) 0 0;
+  }
+
+  .footer-col__links a {
+    padding: 0;
+  }
+
+  .footer-caption__vat {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-32);
+  }
+
+}
+
+/* =========================================================
+   ≥ 1024 – panele w rzędzie z separatorami
+   ========================================================= */
+@media (min-width: 1024px) {
+  .footer-bottom {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--sp-32);
+  }
+
+  .footer-panel {
+    padding: var(--sp-32);
+    border-right: 1px solid var(--c-border);
+  }
+
+  /* linia u góry ciągła przez cały rząd jak w Figmie */
+  .footer-bottom {
+    background: linear-gradient(var(--c-border), var(--c-border)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+  }
+
+  .footer-panel,
+  .footer-panel:first-child {
+    border-top: 0;
+  }
+
+  .footer-panel:first-child {
+    padding-left: 0;
+  }
+
+  .footer-panel:last-child {
+    border-right: 0;
+  }
+
+  .footer-caption__divider {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: var(--c-border);
+  }
+}
+
+/* =========================================================
+   ≥ 1280 – układ z Figmy: logo po lewej, 5 kolumn po prawej
+   ========================================================= */
+@media (min-width: 1280px) {
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: var(--sp-96) var(--gutter) var(--sp-64);
+  }
+
+  .footer-brand {
+    align-items: center;
+  }
+
+  .footer-social {
+    margin-left: 0;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: clamp(var(--sp-48), 5vw, var(--sp-96));
+  }
+
+  .footer-caption {
+    padding-inline: var(--sp-24);
+  }
+}
