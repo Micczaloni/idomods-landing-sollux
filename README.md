@@ -72,6 +72,12 @@ assets/
   - Lampy to przyciski z `aria-pressed`. Przy `prefers-reduced-motion` nie ma wychylania, a światło nadal działa. Najechanie na lampę wstrzymuje autoplay.
 - **Kafelki:** od 1280 px układ jest jak w Figmie (siatka `648fr 272fr 648fr`, rzędy 648 | 936 i 936 | 648, wysokość proporcjonalna do kontenera). Poniżej 1280 px mockup jest nad tekstem: 1 kolumna, a od 768 px 2 kolumny. Przy 2 kolumnach układ z Figmy dawałby kafelki za niskie na tytuł i przycisk. Mockupy są pozycjonowane w % boksu o proporcjach kafelka z Figmy. Hover (powiększenie obrazu i szary przycisk) działa tylko przy `(hover: hover)`, a ten sam stan daje fokus z klawiatury. Cały kafelek jest klikalny przez rozciągnięty link CTA.
 
+## Dostępność – znane problemy
+
+- **Kafelek „Konfigurator 3D”: kontrast tekstu poniżej WCAG, zostawiony zgodnie z Figmą.** Biały tekst na kolorze marki `#72A3F3` ma **2,55:1**. Eyebrow 21 px bold i tytuł 32 px bold to duży tekst, dla którego próg wynosi 3:1, więc nie przechodzą. Kolor należy do identyfikacji marki, dlatego nie zmieniam go bez decyzji projektanta. Możliwe rozwiązania (kontrast liczony wzorem WCAG):
+  - tekst `#101011` (kolor tekstu z projektu) na `#72A3F3` daje **7,47:1** i przechodzi nawet AA dla zwykłego tekstu (4,5:1); ten wariant polecam, bo tło marki zostaje bez zmian;
+  - biały tekst na przyciemnionym kolorze tej samej barwy: `#6895DE` daje 3,02:1 (próg dla dużego tekstu), a `#5377B1` daje 4,52:1.
+
 ## Assety i licencje
 
 - **Font:** Red Hat Display, licencja SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). Pliki woff2 pochodzą z google-webfonts-helper (gwfh.mranftl.com, czyli pliki Google Fonts). Licencja pochodzi z oficjalnego repozytorium [RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont).
