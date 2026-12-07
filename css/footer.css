@@ -6,7 +6,10 @@
    Bottom: linia #E7E7E7 u góry, 3 panele (padding 32, gap 24, separator
         pionowy): płatności 43×24 (padding 6/7, gap 8), nagrody (gap 3),
         flagi 24 w kółku 32 (gap 8).
-   Caption: padding 32/24, tekst 12/500, linia, logotypy IdoSell.
+   Caption: tekst 12/500, linia, logotypy IdoSell (do prawej), wiersze gap 8.
+   Kontener: treść 1600 px wyśrodkowana (przy 1920 padding 160 po bokach),
+   wspólny dla Top, Bottom i Caption. Logo płatności i nagród są w Figmie
+   odbarwione filtrem obrazu (render: chroma 0) – tu grayscale(1).
 
    Mobile-first (interpretacja):
    < 768   kolumny linków jako akordeon <details> (bez JS), panele jeden
@@ -17,6 +20,9 @@
    ========================================================= */
 
 .site-footer {
+  /* boczny padding = gutter albo tyle, by treść miała maks. 1600 px */
+  --footer-pad: max(var(--gutter), calc((100% - var(--container)) / 2));
+
   background: var(--c-white);
   color: var(--c-text);
   font-size: var(--fs-small);
@@ -41,7 +47,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-32);
-  padding: var(--sp-64) var(--gutter) 0;
+  padding: var(--sp-64) var(--footer-pad) 0;
 }
 
 .footer-brand {
@@ -122,7 +128,7 @@
 /* ---------- Bottom: panele ---------- */
 .footer-bottom {
   display: grid;
-  padding: 0 var(--gutter) var(--sp-16);
+  padding: 0 var(--footer-pad) var(--sp-16);
 }
 
 .footer-panel {
@@ -149,6 +155,12 @@
   flex-wrap: wrap;
   gap: var(--sp-8);
   max-width: 317px; /* 5 logo w rzędzie jak w Figmie */
+}
+
+/* Figma: obrazy logo odbarwione (saturation -100) */
+.footer-pay img,
+.footer-awards img {
+  filter: grayscale(1);
 }
 
 .footer-pay li {
@@ -189,7 +201,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-16);
-  padding: var(--sp-32) var(--gutter);
+  padding: var(--sp-32) var(--footer-pad);
   font-size: var(--fs-xs);
 }
 
@@ -297,9 +309,9 @@
     border-right: 1px solid var(--c-border);
   }
 
-  /* linia u góry ciągła przez cały rząd jak w Figmie */
+  /* linia u góry ciągła przez cały rząd kontenera (content-box) */
   .footer-bottom {
-    background: linear-gradient(var(--c-border), var(--c-border)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+    background: linear-gradient(var(--c-border), var(--c-border)) top / 100% 1px no-repeat content-box;
   }
 
   .footer-panel,
@@ -313,6 +325,10 @@
 
   .footer-panel:last-child {
     border-right: 0;
+  }
+
+  .footer-caption {
+    gap: var(--sp-8);
   }
 
   .footer-caption__divider {
@@ -331,7 +347,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    padding: var(--sp-96) var(--gutter) var(--sp-64);
+    padding: var(--sp-96) var(--footer-pad) var(--sp-64);
   }
 
   .footer-brand {
@@ -347,7 +363,4 @@
     gap: clamp(var(--sp-48), 5vw, var(--sp-96));
   }
 
-  .footer-caption {
-    padding-inline: var(--sp-24);
-  }
 }
