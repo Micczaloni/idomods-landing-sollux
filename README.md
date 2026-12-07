@@ -14,7 +14,7 @@ Wymagana jest tylko przeglądarka.
 - fonty leżą w podkatalogu projektu, więc wczytuje je także Firefox przy swojej ścisłej polityce `file://`;
 - shader jest proceduralny i nie wczytuje tekstur.
 
-**Opcja 2: lokalny serwer**, jeśli wolisz `http://`. Wystarczy jedno z poniższych:
+**Opcja 2: lokalny serwer**, jeśli wolisz `http://`. Wymaga Node.js (`npx serve`) albo Pythona. Wystarczy jedno z poniższych:
 
 ```bash
 npx serve .
@@ -28,6 +28,7 @@ Potem otwórz adres podany w konsoli (np. `http://localhost:3000` dla `serve` al
 
 ```
 index.html
+ai-conversation/  zapis sesji Claude Code (JSONL + wersja czytelna)
 css/
   variables.css   tokeny: kolory, typografia, odstępy, promienie, czasy animacji
   base.css        @font-face, reset, fokus, przyciski
@@ -255,6 +256,8 @@ Wersja 12.8.2, Chrome 158 (headless), strona serwowana lokalnie przez HTTP. Mobi
 ## Praca z AI
 
 Projekt powstał we współpracy z **Claude Code** (agent w VS Code) i serwerem **Figma MCP**.
+
+**Zapis sesji Claude Code** jest w folderze [`ai-conversation/`](ai-conversation/): pliki JSONL (pełne sesje z wywołaniami narzędzi, skilli i serwerów MCP) oraz [`rozmowa-czytelna.md`](ai-conversation/claude-code/rozmowa-czytelna.md) do szybkiego przeczytania. Opis plików i tego, co zostało usunięte (token Figmy, prywatny e-mail, identyfikatory konta), jest w [`ai-conversation/README.md`](ai-conversation/README.md).
 
 - **Figma MCP** posłużył do odczytu struktury pliku: sekcje, tokeny (kolory, typografia, odstępy), komentarze projektanta z timingami animacji i wymiary. Przez niego zostały też wyeksportowane assety (SVG, JPG, PNG).
 - **Proces:**
