@@ -517,6 +517,6 @@
   .hero__badge {
     left: auto;
     right: var(--hero-arrow-x);
-    bottom: 34px;
+    bottom: 32px;
   }
 }

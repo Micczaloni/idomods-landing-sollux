@@ -30,6 +30,16 @@
   line-height: var(--lh-heading);
 }
 
+/* Figma liczy wysokość linii 1.1em zaokrągloną w dół do pełnych px
+   (13 px → 14, 12 px → 13; w renderze wiersze linków co równe 28 px).
+   round() dziedziczy się jako długość, więc każdy tekst stopki dostaje
+   wartość liczoną od własnego font-size. */
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after {
+  line-height: round(down, 1.1em, 1px);
+}
+
 .site-footer a {
   text-decoration: none;
 }
@@ -147,7 +157,6 @@
 .footer-panel__title {
   font-size: var(--fs-small);
   font-weight: var(--fw-bold);
-  line-height: var(--lh-heading);
 }
 
 .footer-pay {
@@ -161,6 +170,26 @@
 .footer-pay img,
 .footer-awards img {
   filter: grayscale(1);
+}
+
+/* Wysokość z atrybutów (jak w Figmie), a nie z proporcji pliku –
+   height: auto z resetu dawał np. 44,75 zamiast 44 px */
+.footer-pay img {
+  height: 24px;
+  object-fit: contain;
+}
+
+.footer-awards img {
+  height: 43px;
+  object-fit: contain;
+}
+
+.footer-awards li:first-child img {
+  height: 44px;
+}
+
+.footer-awards li:last-child img {
+  height: 42px;
 }
 
 .footer-pay li {
@@ -283,7 +312,10 @@
     padding: var(--sp-24) 0 0;
   }
 
+  /* block: bez linii bazowej/strutu wokół inline-block każdy wiersz
+     ma dokładnie 13 × 1,1 = 14,3 px jak w Figmie */
   .footer-col__links a {
+    display: block;
     padding: 0;
   }
 

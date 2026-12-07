@@ -2,7 +2,7 @@
 
 Landing page zakodowany na podstawie projektu z Figmy, w czystym HTML, CSS i JavaScript. Nie ma builda, frameworków ani zależności. Strona działa po otwarciu pliku z dysku.
 
-**Lighthouse:** mobile 92 / 96 / 100 / 100, desktop 99 / 96 / 100 / 100 (Performance / Accessibility / Best Practices / SEO). Szczegóły są w sekcji [Wydajność i testy](#wydajność-i-testy).
+**Lighthouse:** mobile 92 / 100 / 100 / 100, desktop 99 / 96 / 100 / 100 (Performance / Accessibility / Best Practices / SEO). Szczegóły są w sekcji [Wydajność i testy](#wydajność-i-testy).
 
 ## Uruchomienie
 
@@ -112,6 +112,12 @@ CSS jest podzielony na pliki per sekcja, a JS na pliki per komponent. Każdy skr
   - po przerwie animacja rusza od miejsca zatrzymania.
 - Rezerwa: tło sekcji to zawsze gradient CSS zbliżony do rastra. Przy braku WebGL, przy `prefers-reduced-motion` i po `webglcontextlost` widać sam gradient, a po `webglcontextrestored` animacja startuje ponownie.
 - **Przyciemnienie pod tekstem to świadome odstępstwo** (kontrast), jak w hero.
+- Typografia odczytana z rastra przy 1920 px:
+  - tytuł ma 54 px, `letter-spacing: -0.024em` i odstęp linii bazowych ok. 58 px, a pierwsza linia ma 641 px szerokości jak w rastrze;
+  - „Kup teraz” to inny przycisk niż CTA w hero: ma 131×56 px i tekst 18 px, podczas gdy CTA w hero ma 198×51 px i tekst 16 px;
+  - notka ma 18 px;
+  - tytuł jest biały (`#FFF`), a w rastrze lekko złamany. Podwójna spacja z rastra („wyjątkowe  światło”) została pominięta.
+  - Treść w rastrze jest ok. 8 px na lewo od środka ekranu, a u nas jest wyśrodkowana.
 
 ### Stopka
 
@@ -122,6 +128,9 @@ CSS jest podzielony na pliki per sekcja, a JS na pliki per komponent. Każdy skr
 - Od 1024 px panele „Płatności i dostawy”, „Nagrody” i „Nasze sklepy” stoją w rzędzie z separatorami.
 - Ikony social to linki z `aria-label` (nazwa serwisu). Flagi to linki z `aria-label` (nazwa kraju), a sama flaga ma `alt=""`. Logo płatności i nagród mają `alt` z nazwą.
 - Telefon i e-mail to linki `tel:` i `mailto:`, a dane firmy są w `<address>`.
+- Treść stopki jest w kontenerze 1600 px (od 1280 px padding 96 u góry), łącznie z panelami i caption.
+- Logo płatności i nagród są szare (`grayscale(1)`), bo w Figmie mają filtr saturation −100 na tych samych plikach. Flagi i logotypy IdoSell są kolorowe, tak jak w Figmie.
+- Wysokość linii to `round(down, 1.1em, 1px)`, bo Figma zaokrągla 1.1em w dół do pełnych pikseli (13 px → 14, 12 px → 13). Wysokość stopki wynosi 709 px, tyle co w Figmie.
 
 ### Uzupełnienia projektu (hover)
 
@@ -210,10 +219,10 @@ Wersja 12.8.2, Chrome 158 (headless), strona serwowana lokalnie przez HTTP. Mobi
 
 | | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| mobile | **92** | **96** | **100** | **100** | 1,7 s | 3,3 s | 0 ms | 0 |
+| mobile | **92** | **100** | **100** | **100** | 1,7 s | 3,3 s | 0 ms | 0 |
 | desktop | **99** | **96** | **100** | **100** | 0,4 s | 0,8 s | 0 ms | 0 |
 
-- **Accessibility 96:** jedyne zgłoszenie to kontrast kafelka Konfigurator 3D (opisany wyżej, decyzja projektowa).
+- **Accessibility 96:** jedyne zgłoszenie to kontrast kafelka Konfigurator 3D (opisany wyżej, decyzja projektowa). W ostatnim przebiegu mobile, po poprawkach zgodności z Figmą, axe tego elementu nie zgłosił i wynik to 100. Kolor kafelka się nie zmienił, więc problem z kontrastem nadal istnieje.
 - **Optymalizacja, która podniosła mobile z 75 do 92.** Wcześniej LCP na mobile wynosił 7,4 s. Obraz LCP waży tylko 73 KB, ale przy symulowanym 4G dzielił pasmo z ciężkimi PNG, dlatego wprowadzone zostały dwie zmiany:
   - **mockupy kafelków i nakładki lamp zostały przekonwertowane z PNG do WebP z przezroczystością** (1,83 MB → 294 KB, wizualnie bez różnicy przy porównaniu 1:1). Mockupy są `lazy`, ale na niskim ekranie mobile mieszczą się w marginesie lazy-load przeglądarki i pobierały się równolegle z obrazem LCP;
   - **slajd 2 i nakładki lamp ładują się po `load`**, a obraz LCP ma `fetchpriority="high"`.
@@ -252,7 +261,8 @@ Projekt powstał we współpracy z **Claude Code** (agent w VS Code) i serwerem 
   - po każdym kroku commit i ręczny przegląd w przeglądarce, a dopiero po akceptacji kolejny krok;
   - decyzje projektowe zapadały po stronie autora, np. przyciemnienia zamiast zmiany kolorów marki, zostawienie koloru Konfiguratora, układ hero na mobile, treść sekcji shader odczytana z rastra i zaakceptowana przed kodowaniem.
 - **Weryfikacja wyników nie opierała się na deklaracjach AI, tylko na pomiarach:**
-  - **zrzuty ekranu** z Chrome przez DevTools Protocol w 375 / 768 / 1024 / 1280 / 1366 / 1920 px, porównywane z rastrem z Figmy;
+  - **zrzuty ekranu** z Chrome przez DevTools Protocol w 375 / 768 / 1024 / 1280 / 1366 / 1920 px;
+  - **zgodność z Figmą przy 1920 px**: render całej ramki z Figmy (PNG) porównany ze zrzutem całej strony sekcja po sekcji. Porównanie objęło nakładki, powiększone wycinki obok siebie i automatyczny pomiar ramek tekstu i elementów. Spisane zostały wszystkie różnice powyżej 4 px oraz różnice koloru i treści. Po poprawkach wysokość strony (4048 px), położenie sekcji i stopka zgadzają się do 1–2 px. Świadome odstępstwa opisano wyżej;
   - **różnica pikseli** nakładek lamp względem tła, przy wyrównaniu i przy skrajnym wychyleniu;
   - **kontrast** liczony per piksel wzorem WCAG (tabele wyżej), także dla wszystkich klatek pętli shadera;
   - **testy zachowania** wykonywane skryptem w przeglądarce:
