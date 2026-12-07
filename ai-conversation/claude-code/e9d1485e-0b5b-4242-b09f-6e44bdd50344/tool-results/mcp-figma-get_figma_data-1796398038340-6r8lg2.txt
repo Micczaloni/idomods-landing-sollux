@@ -1,0 +1,809 @@
+NAME: "IdoMods rekrutacja frontend AI (Copy)"
+
+GLOBAL_VARS:
+layout_56d3c81c:
+  mode: none
+  sizing:
+    horizontal: fill
+    vertical: hug
+fill_658ab2fa:
+  - '#FFFFFF'
+layout_b314f6d7:
+  mode: row
+  padding: 16px 24px
+  justifyContent: center
+  alignItems: center
+  sizing:
+    horizontal: hug
+    vertical: hug
+fill_aaabca76:
+  - '#F2BF25'
+layout_177c5efc:
+  mode: none
+  sizing:
+    horizontal: hug
+    vertical: hug
+style_4aa92028:
+  fontFamily: Red Hat Display
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 16
+  lineHeight: 1.2em
+  textAlignHorizontal: CENTER
+  textAlignVertical: TOP
+fill_e4377e4e:
+  - '#1E1E1E'
+fill_65abb6b0:
+  - rgba(16, 16, 17, 0.2)
+layout_a111c4b6:
+  mode: none
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 24
+    height: 24
+fill_427f1ed2:
+  - '#E7E7E7'
+layout_c51d5159:
+  mode: column
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 64
+    height: 2
+style_d92c7e47:
+  fontFamily: Red Hat Display
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 21
+  lineHeight: 1.1em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+style_f20e7a8e:
+  fontFamily: Red Hat Display
+  fontStyle: Medium
+  fontWeight: 500
+  fontSize: 13
+  lineHeight: 1.1em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+fill_92986717:
+  - '#101011'
+style_36381400:
+  fontFamily: Red Hat Display
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 14
+  lineHeight: 1.2em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+style_423d6344:
+  fontFamily: Red Hat Display
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 13
+  lineHeight: 1.1em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+layout_30694be0:
+  mode: row
+  justifyContent: center
+  alignItems: center
+  gap: 8px
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 48
+    height: 48
+fill_97d170e1: []
+fill_34dc0314:
+  - '#000000'
+style_531aeaf7:
+  fontFamily: Red Hat Display
+  fontStyle: Medium
+  fontWeight: 500
+  fontSize: 14
+  lineHeight: 1.2em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+layout_3eb71674:
+  mode: column
+  justifyContent: flex-end
+  alignItems: stretch
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 648
+    height: 518
+style_622a7494:
+  fontFamily: Red Hat Display
+  fontStyle: Bold
+  fontWeight: 700
+  fontSize: 32
+  lineHeight: 1.1em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+layout_713228db:
+  mode: column
+  justifyContent: flex-end
+  alignItems: stretch
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 936
+    height: 518
+layout_dead3e9a:
+  mode: column
+  alignSelf: stretch
+  sizing:
+    horizontal: fill
+    vertical: fixed
+  dimensions:
+    height: 53.01
+layout_5d8ae32f:
+  mode: column
+  alignSelf: stretch
+  sizing:
+    horizontal: fill
+    vertical: fixed
+  dimensions:
+    height: 45.17
+layout_7a6832a8:
+  mode: column
+  alignSelf: stretch
+  sizing:
+    horizontal: fill
+    vertical: fixed
+  dimensions:
+    height: 50.35
+fill_3e7475dc:
+  - type: GRADIENT_LINEAR
+    gradient: linear-gradient(180deg, rgba(114, 163, 243, 0.01) 0%, rgba(114, 163, 243, 1) 100%)
+fill_2687ab3d:
+  - type: IMAGE
+    imageRef: 887212d562ef4be855cdfc3833a070e4c04a5107
+    scaleMode: STRETCH
+    objectFit: fill
+    isBackground: false
+    imageDownloadArguments:
+      needsCropping: true
+      requiresImageDimensions: false
+      cropTransform:
+        - - 1
+          - 0
+          - 0
+        - - 0
+          - 1
+          - 0
+      filenameSuffix: 56586a
+layout_8492a79c:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 205.93
+    height: 264.39
+fill_7825703f:
+  - type: GRADIENT_LINEAR
+    gradient: linear-gradient(180deg, rgba(232, 228, 223, 0.01) 0%, rgba(232, 228, 223, 1) 100%)
+layout_af226a66:
+  mode: none
+  sizing: {}
+  locationRelativeToParent:
+    x: 0
+    y: 0
+  dimensions:
+    width: 343.61
+    height: 441.16
+layout_7a36eabd:
+  mode: row
+  gap: 10px
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 43
+    height: 24
+layout_e4638b48:
+  mode: column
+  alignSelf: stretch
+  padding: 32px
+  gap: 24px
+  sizing:
+    horizontal: fill
+    vertical: fill
+layout_10f7d0db:
+  mode: none
+  sizing:
+    horizontal: fixed
+    vertical: fixed
+  dimensions:
+    width: 96
+    height: 43
+style_b36fe62e:
+  fontFamily: Red Hat Display
+  fontStyle: Medium
+  fontWeight: 500
+  fontSize: 12
+  lineHeight: 1.1em
+  textAlignHorizontal: LEFT
+  textAlignVertical: TOP
+
+ELEMENTS:
+EL-f1b0f0c9:
+  type: IMAGE-SVG
+  layout: layout_a111c4b6
+EL-5843db5d:
+  type: FRAME
+  layout:
+    mode: row
+    alignItems: center
+    gap: 2px
+    sizing:
+      horizontal: hug
+      vertical: hug
+EL-a73b2a19:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing:
+      horizontal: fixed
+      vertical: fixed
+    dimensions:
+      width: 20
+      height: 20
+EL-e487a1a2:
+  type: FRAME
+  layout:
+    mode: row
+    alignItems: center
+    gap: 4px
+    sizing:
+      horizontal: hug
+      vertical: hug
+EL-4fb8de08:
+  type: FRAME
+  layout:
+    mode: row
+    justifyContent: center
+    alignItems: center
+    gap: 10px
+    sizing:
+      horizontal: hug
+      vertical: hug
+EL-d40fb4e5:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing:
+      horizontal: fixed
+      vertical: fixed
+    dimensions:
+      width: 16
+      height: 16
+EL-662650c3:
+  type: FRAME
+  layout:
+    mode: row
+    alignSelf: stretch
+    alignItems: center
+    gap: 16px
+    sizing:
+      horizontal: fill
+      vertical: hug
+EL-2b480620:
+  type: FRAME
+  layout: layout_30694be0
+  borderRadius: 100px
+EL-e606fb94:
+  type: FRAME
+  layout:
+    mode: column
+    padding: 16px
+    justifyContent: center
+    gap: 24px
+    sizing:
+      horizontal: fill
+      vertical: hug
+EL-786995b0:
+  type: IMAGE-SVG
+  layout:
+    mode: none
+    sizing:
+      horizontal: fixed
+      vertical: fixed
+    dimensions:
+      width: 32
+      height: 32
+EL-bc40306a:
+  type: FRAME
+  layout:
+    mode: column
+    alignSelf: stretch
+    alignItems: stretch
+    gap: 8px
+    sizing:
+      horizontal: fill
+      vertical: hug
+EL-80c1a257:
+  type: FRAME
+  layout:
+    mode: column
+    alignSelf: stretch
+    padding: 48px
+    gap: 24px
+    sizing:
+      horizontal: fill
+      vertical: hug
+EL-1519dabc:
+  type: FRAME
+  layout:
+    mode: column
+    alignSelf: stretch
+    alignItems: stretch
+    gap: 12px
+    sizing:
+      horizontal: fill
+      vertical: hug
+EL-33cc0a3e:
+  type: FRAME
+  layout: layout_b314f6d7
+  fills: fill_92986717
+  borderRadius: 100px
+EL-8318b302:
+  type: FRAME
+  layout: layout_30694be0
+  fills: fill_658ab2fa
+  borderRadius: 100px
+EL-f3e5e1f8:
+  type: FRAME
+  layout:
+    mode: column
+    alignItems: stretch
+    gap: 24px
+    sizing:
+      horizontal: hug
+      vertical: hug
+EL-7eaa2a92:
+  type: FRAME
+  layout:
+    mode: column
+    alignSelf: stretch
+    gap: 14px
+    sizing:
+      horizontal: fill
+      vertical: hug
+EL-c3dfef0a:
+  type: FRAME
+  layout:
+    mode: column
+    padding: 6px 7px
+    justifyContent: center
+    alignItems: center
+    sizing:
+      horizontal: hug
+      vertical: hug
+  borderRadius: 4px
+EL-340bdef0:
+  type: FRAME
+  layout:
+    mode: row
+    sizing:
+      horizontal: fixed
+      vertical: fixed
+    dimensions:
+      width: 43
+      height: 24
+EL-235879b0:
+  type: FRAME
+  layout:
+    mode: row
+    alignItems: center
+    gap: 8px
+    sizing:
+      horizontal: hug
+      vertical: hug
+EL-2c439e41:
+  type: FRAME
+  layout:
+    mode: column
+    justifyContent: center
+    alignItems: center
+    sizing:
+      horizontal: fixed
+      vertical: fixed
+    dimensions:
+      width: 32
+      height: 32
+  borderRadius: 100px
+EL-ab17c1df:
+  type: FRAME
+  layout:
+    mode: column
+    gap: 10px
+    sizing:
+      horizontal: fixed
+      vertical: fixed
+    dimensions:
+      width: 24
+      height: 24
+  fills: fill_658ab2fa
+  borderRadius: 100px
+EL-762d5cce:
+  type: IMAGE-SVG
+  layout: layout_a111c4b6
+  fills: fill_97d170e1
+
+NODES:
+[FRAME] "Landingp page" #1:505 layout={"mode":"column","sizing":{"horizontal":"contextual","vertical":"hug"},"designedWidth":"1920px"}
+  [FRAME] "HERO Baner" #1:506 layout={"mode":"row","alignSelf":"stretch","padding":"0px 16px","justifyContent":"center","alignItems":"center","sizing":{"horizontal":"fill","vertical":"fixed"},"dimensions":{"height":1080}} fills=[{"type":"IMAGE","imageRef":"eb4e2d8a450ba56237dc5eaa9407d738c5796767","scaleMode":"FILL","backgroundSize":"cover","backgroundRepeat":"no-repeat","isBackground":true,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+    [FRAME] "Container" #1:507 layout={"mode":"column","padding":"64px 0px","justifyContent":"center","alignItems":"stretch","gap":"38px","sizing":{"horizontal":"fill","vertical":"hug"}}
+      [FRAME] "Content" #1:508 layout={"mode":"column","alignSelf":"stretch","gap":"32px","sizing":{"horizontal":"fill","vertical":"hug"}}
+        [FRAME] "Title" #1:509 layout={"mode":"column","alignSelf":"stretch","alignItems":"stretch","gap":"16px","sizing":{"horizontal":"fill","vertical":"hug"}}
+          [TEXT] #1:510 layout=layout_56d3c81c fills=fill_658ab2fa textStyle={"fontFamily":"Red Hat Display","fontStyle":"Medium","fontWeight":500,"fontSize":16,"lineHeight":"1.2em","textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="Bestsellery SOLLUX"
+          [TEXT] #1:511 layout=layout_56d3c81c fills=fill_658ab2fa textStyle={"fontFamily":"Red Hat Display","fontStyle":"Bold","fontWeight":700,"fontSize":56,"lineHeight":"1em","textAlignHorizontal":"LEFT","textAlignVertical":"TOP"} text="Kolor i forma\\nw nowym świetle"
+        [FRAME] "Button" #1:512 layout=layout_b314f6d7 fills=fill_aaabca76 borderRadius=100px
+          [TEXT] #1:513 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_4aa92028 text="Sprawdź bestsellery"
+    [FRAME] "Circle button" #1:514 layout={"mode":"row","justifyContent":"center","alignItems":"center","gap":"8px","sizing":{"horizontal":"fixed","vertical":"fixed"},"position":"absolute","locationRelativeToParent":{"x":1800,"y":516},"dimensions":{"width":48,"height":48}} fills=fill_65abb6b0 borderRadius=100px
+      [IMAGE-SVG] "arrow-right" #1:515 template=EL-f1b0f0c9
+    [FRAME] "Circle button" #1:517 layout={"mode":"row","justifyContent":"center","alignItems":"center","gap":"8px","sizing":{"horizontal":"fixed","vertical":"fixed"},"position":"absolute","locationRelativeToParent":{"x":72,"y":516},"dimensions":{"width":48,"height":48}} fills=fill_65abb6b0 borderRadius=100px
+      [IMAGE-SVG] "arrow-left" #1:518 template=EL-f1b0f0c9
+    [FRAME] "Progress bar" #1:520 layout={"mode":"row","alignItems":"center","gap":"4px","sizing":{"horizontal":"hug","vertical":"hug"},"position":"absolute","locationRelativeToParent":{"x":894,"y":1046}}
+      [FRAME] "Div" #1:521 layout=layout_c51d5159 fills=fill_aaabca76
+      [FRAME] "Div" #1:522 layout=layout_c51d5159 fills=["rgba(231, 231, 231, 0.5)"]
+    [FRAME] "Trustmate badge" #1:524 layout={"mode":"row","padding":"12px 24px","alignItems":"center","gap":"12px","sizing":{"horizontal":"hug","vertical":"hug"},"position":"absolute","locationRelativeToParent":{"x":1585,"y":1001}} fills=["rgba(16, 16, 17, 0.4)"] borderRadius=100px
+      [FRAME] "Rate" #1:525 template=EL-5843db5d
+        [TEXT] #1:526 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_d92c7e47 text="4.8"
+        [IMAGE-SVG] #1:527 template=EL-a73b2a19
+      [TEXT] #1:532 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_f20e7a8e text="Uwielbiany przez klientów"
+    [FRAME] "Navbar" #1:533 layout={"mode":"column","padding":"16px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"hug"},"position":"absolute","locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":1920}}
+      [FRAME] "Content" #1:534 layout={"mode":"row","alignSelf":"stretch","alignItems":"center","gap":"64px","sizing":{"horizontal":"fill","vertical":"hug"}}
+        [FRAME] "Logo + Links" #1:535 layout={"mode":"row","alignItems":"center","gap":"64px","sizing":{"horizontal":"hug","vertical":"hug"}}
+          [IMAGE-SVG] "Logo SOLLUX" #1:536 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":150,"height":48}}
+          [FRAME] "Links" #1:544 layout={"mode":"row","alignItems":"center","gap":"32px","sizing":{"horizontal":"hug","vertical":"hug"}}
+            [FRAME] "Mini button" #1:545 template=EL-e487a1a2
+              [FRAME] "Link text" #1:546 template=EL-4fb8de08
+                [TEXT] #1:547 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_36381400 text="Lampy"
+              [IMAGE-SVG] "angle-down" #1:548 template=EL-d40fb4e5
+            [FRAME] "Mini button" #1:550 template=EL-e487a1a2
+              [FRAME] "Link text" #1:551 template=EL-4fb8de08
+                [TEXT] #1:552 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_36381400 text="Kolory"
+              [IMAGE-SVG] "angle-down" #1:553 template=EL-d40fb4e5
+            [FRAME] "Mini button" #1:555 template=EL-e487a1a2
+              [FRAME] "Link text" #1:556 template=EL-4fb8de08
+                [TEXT] #1:557 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_36381400 text="Pomieszczenia"
+              [IMAGE-SVG] "angle-down" #1:558 template=EL-d40fb4e5
+            [FRAME] "Mini button" #1:560 template=EL-e487a1a2
+              [FRAME] "Link text" #1:561 template=EL-4fb8de08
+                [TEXT] #1:562 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_36381400 text="Nowości"
+            [FRAME] "Mini button" #1:563 template=EL-e487a1a2
+              [FRAME] "Link text" #1:564 template=EL-4fb8de08
+                [TEXT] #1:565 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_36381400 text="Bestsellery"
+            [FRAME] "Mini button" #1:566 template=EL-e487a1a2
+              [FRAME] "Link text" #1:567 template=EL-4fb8de08
+                [TEXT] #1:568 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_36381400 text="Promocje"
+        [FRAME] "Search" #1:569 layout={"mode":"column","padding":"16px 24px","alignItems":"stretch","sizing":{"horizontal":"fill","vertical":"hug"}} strokes=fill_427f1ed2 strokeWeight=1px borderRadius=100px
+          [FRAME] "Content" #1:570 template=EL-662650c3
+            [TEXT] #1:571 layout=layout_56d3c81c fills=fill_658ab2fa textStyle=style_36381400 text="Czego szukasz?"
+            [IMAGE-SVG] "search" #1:572 template=EL-a73b2a19
+        [FRAME] "Ikony" #1:574 layout={"mode":"row","justifyContent":"flex-end","alignItems":"center","gap":"8px","sizing":{"horizontal":"hug","vertical":"hug"}}
+          [FRAME] "Konfigurator" #1:575 layout={"mode":"row","padding":"11px 16px","alignItems":"center","gap":"9px","sizing":{"horizontal":"hug","vertical":"hug"}} borderRadius=100px
+            [IMAGE-SVG] "cube" #1:576 template=EL-a73b2a19
+            [TEXT] #1:578 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_423d6344 text="Stwórz swoją lampę"
+          [FRAME] "Circle button" #1:579 template=EL-2b480620
+            [IMAGE-SVG] "user" #1:580 template=EL-f1b0f0c9
+          [FRAME] "Basket navi icon" #1:585 template=EL-2b480620
+            [IMAGE-SVG] "Custom Icons" #1:586 template=EL-f1b0f0c9
+  [FRAME] "VP's" #1:593 layout={"mode":"column","alignSelf":"stretch","padding":"86px 16px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fill","vertical":"hug"}} fills=fill_658ab2fa
+    [FRAME] "Content" #1:594 layout={"mode":"column","alignSelf":"stretch","gap":"64px","sizing":{"horizontal":"fill","vertical":"hug"}}
+      [FRAME] "TOP VP" #1:595 layout={"mode":"row","alignSelf":"stretch","gap":"32px","sizing":{"horizontal":"fill","vertical":"hug"}}
+        [FRAME] "Value" #1:596 template=EL-e606fb94
+          [IMAGE-SVG] "enter" #1:597 template=EL-786995b0
+          [FRAME] "Copy" #1:599 template=EL-bc40306a
+            [TEXT] #1:600 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="Zwroty nawet do 100 dni"
+            [TEXT] #1:601 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_531aeaf7 text="szybkie i proste"
+        [FRAME] "Value" #1:602 template=EL-e606fb94
+          [IMAGE-SVG] "bookmark-full" #1:603 template=EL-786995b0
+          [FRAME] "Copy" #1:605 template=EL-bc40306a
+            [TEXT] #1:606 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="5 lat gwarancji"
+            [TEXT] #1:607 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_531aeaf7 text="na wszystkie produkty"
+        [FRAME] "Value" #1:608 template=EL-e606fb94
+          [IMAGE-SVG] "truck" #1:609 template=EL-786995b0
+          [FRAME] "Copy" #1:611 template=EL-bc40306a
+            [TEXT] #1:612 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="Darmowa dostawa"
+            [TEXT] #1:613 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_531aeaf7 text="już za 299 zł"
+        [FRAME] "Value" #1:614 template=EL-e606fb94
+          [IMAGE-SVG] "Custom Icons" #1:615 template=EL-786995b0
+          [FRAME] "Copy" #1:622 template=EL-bc40306a
+            [TEXT] #1:623 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="Polskie produkty"
+            [TEXT] #1:624 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_531aeaf7 text="sprawdzona jakość"
+        [FRAME] "Value" #1:625 template=EL-e606fb94
+          [IMAGE-SVG] "trophy" #1:626 template=EL-786995b0
+          [FRAME] "Copy" #1:628 template=EL-bc40306a
+            [TEXT] #1:629 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="Oficjalny sklep producenta"
+            [TEXT] #1:630 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_531aeaf7 text="gwarancja satysfakcji"
+      [FRAME] "Grid" #1:631 layout={"mode":"column","alignItems":"stretch","gap":"16px","sizing":{"horizontal":"fixed","vertical":"hug"},"dimensions":{"width":1600}}
+        [FRAME] "1 row" #1:632 template=EL-662650c3
+          [FRAME] "THORO" #1:633 layout=layout_3eb71674 fills=[{"type":"IMAGE","imageRef":"bcb4c19edf1048c5677699bf8adfa6138e84e564","scaleMode":"FILL","backgroundSize":"cover","backgroundRepeat":"no-repeat","isBackground":true,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}] borderRadius=24px
+            [FRAME] "Text" #1:634 template=EL-80c1a257
+              [FRAME] "Title" #1:635 template=EL-1519dabc
+                [TEXT] #1:636 layout=layout_56d3c81c fills=fill_658ab2fa textStyle=style_d92c7e47 text="Marka THORO"
+                [TEXT] #1:637 layout=layout_56d3c81c fills=fill_658ab2fa textStyle=style_622a7494 text="Poznaj lampy premium"
+              [FRAME] "Button" #1:638 template=EL-33cc0a3e
+                [TEXT] #1:639 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_4aa92028 text="Odwiedź sklep THORO"
+          [FRAME] "Konfigurator" #1:640 layout=layout_713228db fills=["#72A3F3"] borderRadius=24px
+            [FRAME] "Phone" #1:641 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"position":"absolute","locationRelativeToParent":{"x":413,"y":10},"dimensions":{"width":488,"height":464}}
+              [GROUP] "Mockup" #1:642 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-77,"y":-30},"dimensions":{"width":700.91,"height":524.7}} borderRadius="0px 0px 0px 0px"
+                [GROUP] "Cricle" #1:643 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":110.62,"y":132.16},"dimensions":{"width":202.64,"height":202.64}} borderRadius="0px 0px 0px 0px"
+                  [ELLIPSE] #1:644 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":202.64,"height":202.64}} fills=["#C7DCFF"]
+                  [GROUP] "Colors" #1:645 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":1.58,"y":4.75},"dimensions":{"width":199.57,"height":194.57}} borderRadius="0px 0px 0px 0px"
+                    [FRAME] "Color" #1:646 layout={"mode":"column","padding":"6.46875px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":74.45,"y":0},"dimensions":{"width":50.66,"height":50.66,"aspectRatio":1}} borderRadius=161.71875px
+                      [FRAME] "Fill" #1:647 layout={"mode":"column","alignSelf":"stretch","sizing":{"horizontal":"fill","vertical":"fixed"},"dimensions":{"height":37.72}} fills=["#F5F5DC"] borderRadius=161.71875px
+                    [FRAME] "Color" #1:648 layout={"mode":"column","padding":"6.468749523162842px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":119.88,"y":16.56},"dimensions":{"width":71.19,"height":71.19,"aspectRatio":1}} borderRadius=161.71873474121094px
+                      [FRAME] "Fill" #1:649 layout=layout_dead3e9a fills=["#56663E"] borderRadius=161.71873474121094px
+                    [FRAME] "Color" #1:650 layout={"mode":"column","padding":"6.468750953674316px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":138.91,"y":82.09},"dimensions":{"width":60.66,"height":60.66,"aspectRatio":1}} borderRadius=161.71878051757812px
+                      [FRAME] "Fill" #1:651 layout=layout_5d8ae32f fills=["#3F4F8B"] borderRadius=161.71878051757812px
+                    [FRAME] "Color" #1:652 layout={"mode":"column","padding":"6.46875px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":96.88,"y":126.94},"dimensions":{"width":67.62,"height":67.62,"aspectRatio":1}} borderRadius=161.71875px
+                      [FRAME] "Fill" #1:653 layout=layout_7a6832a8 fills=["#BEADA3"] borderRadius=161.71875px
+                    [FRAME] "Color" #1:654 layout={"mode":"column","padding":"6.46875px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":35.06,"y":126.94},"dimensions":{"width":67.62,"height":67.62,"aspectRatio":1}} borderRadius=161.71875px
+                      [FRAME] "Fill" #1:655 layout=layout_7a6832a8 fills=["#708238"] borderRadius=161.71875px
+                    [FRAME] "Color" #1:656 layout={"mode":"column","padding":"6.468750953674316px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":0,"y":82.09},"dimensions":{"width":60.66,"height":60.66,"aspectRatio":1}} borderRadius=161.71878051757812px
+                      [FRAME] "Fill" #1:657 layout=layout_5d8ae32f fills=["#837060"] borderRadius=161.71878051757812px
+                    [FRAME] "Color" #1:658 layout={"mode":"column","padding":"6.468749523162842px","justifyContent":"center","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"fixed"},"locationRelativeToParent":{"x":8.49,"y":16.56},"dimensions":{"width":71.19,"height":71.19,"aspectRatio":1}} borderRadius=161.71873474121094px
+                      [FRAME] "Fill" #1:659 layout=layout_dead3e9a fills=["#0E2A94"] borderRadius=161.71873474121094px
+                [RECTANGLE] #1:660 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":72.44,"y":112.58},"dimensions":{"width":354.01,"height":258.35}} fills=fill_3e7475dc
+                [RECTANGLE] "MacBook Air (15 inch)" #1:661 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":700.91,"height":524.7}} fills=[{"type":"IMAGE","imageRef":"16cebae36321a7ff3c99a7af415ed6c8474734b0","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+              [RECTANGLE] #1:662 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":24,"y":305},"dimensions":{"width":464,"height":159}} fills=fill_3e7475dc
+            [FRAME] "Text" #1:663 template=EL-80c1a257
+              [FRAME] "Title" #1:664 template=EL-1519dabc
+                [TEXT] #1:665 layout=layout_56d3c81c fills=fill_658ab2fa textStyle=style_d92c7e47 text="Konfigurator 3D"
+                [TEXT] #1:666 layout=layout_56d3c81c fills=fill_658ab2fa textStyle=style_622a7494 text="Wybierz projekt i dostosuj\\ngo do swojego wnętrza\r"
+              [FRAME] "Button" #1:667 template=EL-33cc0a3e
+                [TEXT] #1:668 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_4aa92028 text="Stwórz swój projekt"
+        [FRAME] "2 row" #1:669 template=EL-662650c3
+          [FRAME] "Katalog" #1:670 layout=layout_713228db fills=["#FDF8EB"] borderRadius=24px
+            [FRAME] "Phone" #1:671 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"position":"absolute","locationRelativeToParent":{"x":424,"y":54},"dimensions":{"width":488,"height":464}}
+              [RECTANGLE] "iPad Pro" #1:672 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-108,"y":-48},"dimensions":{"width":727.57,"height":545.17}} fills=[{"type":"IMAGE","imageRef":"eaff2296bd0a4982c6905556d3602c5c639516dd","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+              [RECTANGLE] #1:673 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":24,"y":124},"dimensions":{"width":464,"height":340}} fills=[{"type":"GRADIENT_LINEAR","gradient":"linear-gradient(180deg, rgba(253, 248, 235, 0.01) 0%, rgba(253, 248, 235, 1) 100%)"}]
+            [FRAME] "Text" #1:674 template=EL-80c1a257
+              [FRAME] "Title" #1:675 template=EL-1519dabc
+                [TEXT] #1:676 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="Katalog"
+                [TEXT] #1:677 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_622a7494 text="Odkryj najnowszy katalog"
+              [FRAME] "Button" #1:678 template=EL-33cc0a3e
+                [TEXT] #1:679 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_4aa92028 text="Sprawdź katalog"
+          [FRAME] "SOLLUX SMART" #1:680 layout=layout_3eb71674 fills=["#E8E4DF"] borderRadius=24px
+            [FRAME] "Phone" #1:681 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"position":"absolute","locationRelativeToParent":{"x":79,"y":72},"dimensions":{"width":230,"height":231}}
+              [GROUP] "Mockup" #1:682 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":7,"y":6},"dimensions":{"width":223,"height":283.07}}
+                [RECTANGLE] "iPhone-16" #1:683 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":223,"height":283.07}} fills=fill_2687ab3d
+                [GROUP] "Mockup" #1:684 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":11.35,"y":4.61},"dimensions":{"width":205.93,"height":264.39}}
+                  [IMAGE-SVG] "Mask" #1:685 layout=layout_8492a79c fills=fill_34dc0314
+                  [GROUP] "Mask group" #1:686 layout=layout_8492a79c
+                    [IMAGE-SVG] "Group" #1:687 layout=layout_8492a79c
+                    [IMAGE-SVG] "Change-This" #1:689 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-5.09,"y":-1.11},"dimensions":{"width":216.43,"height":267.33}} fills=[{"type":"IMAGE","imageRef":"c0ad437e1db8f69607a16142b16e4038d6783298","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+              [RECTANGLE] #1:690 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":92},"dimensions":{"width":230,"height":139}} fills=fill_7825703f
+            [FRAME] "Phone" #1:691 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"position":"absolute","locationRelativeToParent":{"x":220,"y":97},"dimensions":{"width":419,"height":421}}
+              [GROUP] "Mockup" #1:692 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":29,"y":38},"dimensions":{"width":372.1,"height":472.33}}
+                [RECTANGLE] "iPhone-16" #1:693 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":0,"y":0},"dimensions":{"width":372.1,"height":472.33}} fills=fill_2687ab3d
+                [GROUP] "Mockup" #1:694 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":9.55,"y":7.7},"dimensions":{"width":343.61,"height":441.16}}
+                  [IMAGE-SVG] "Mask" #1:695 layout=layout_af226a66 fills=fill_34dc0314
+                  [GROUP] "Mask group" #1:696 layout=layout_af226a66
+                    [IMAGE-SVG] "Group" #1:697 layout=layout_af226a66
+                    [IMAGE-SVG] "Change-This" #1:699 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":-9.03,"y":-1.85},"dimensions":{"width":361.13,"height":446.08}} fills=[{"type":"IMAGE","imageRef":"0f56159c4f85e6d6735763670dbe40f7c98f8be5","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[1,0,0],[0,1,0]],"filenameSuffix":"56586a"}}]
+              [RECTANGLE] #1:700 layout={"mode":"none","sizing":{},"locationRelativeToParent":{"x":15,"y":96},"dimensions":{"width":386,"height":325}} fills=fill_7825703f
+            [FRAME] "Text" #1:701 template=EL-80c1a257
+              [FRAME] "Title" #1:702 template=EL-1519dabc
+                [TEXT] #1:703 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_d92c7e47 text="SOLLUX SMART"
+                [TEXT] #1:704 layout=layout_56d3c81c fills=fill_92986717 textStyle=style_622a7494 text="Przymierz lampę w aplikacji"
+              [FRAME] "Button" #1:705 template=EL-33cc0a3e
+                [TEXT] #1:706 layout=layout_177c5efc fills=fill_658ab2fa textStyle=style_4aa92028 text="Pobierz aplikacje na telefon"
+  [RECTANGLE] "screen" #1:707 layout={"mode":"none","sizing":{"horizontal":"fill","vertical":"fixed"},"dimensions":{"height":835}} fills=[{"type":"IMAGE","imageRef":"52f3771ced9ee22a43b81f20e37545fa96511aa3","scaleMode":"STRETCH","objectFit":"fill","isBackground":false,"imageDownloadArguments":{"needsCropping":true,"requiresImageDimensions":false,"cropTransform":[[0.7500000596046448,0,0.125],[0,0.6398467421531677,0.30727970600128174]],"filenameSuffix":"754b30"}}]
+  [FRAME] "Footer" #1:708 layout={"mode":"column","alignItems":"stretch","sizing":{"horizontal":"fixed","vertical":"hug"},"dimensions":{"width":1920}}
+    [FRAME] "Top" #1:709 layout={"mode":"column","alignSelf":"stretch","padding":"96px 16px 64px","justifyContent":"center","alignItems":"stretch","gap":"10px","sizing":{"horizontal":"fill","vertical":"hug"}} fills=fill_658ab2fa
+      [FRAME] "Columns" #1:710 layout={"mode":"row","alignSelf":"stretch","justifyContent":"space-between","sizing":{"horizontal":"fill","vertical":"hug"}}
+        [FRAME] "Logo" #1:711 layout={"mode":"column","alignItems":"center","gap":"8px","sizing":{"horizontal":"hug","vertical":"hug"}}
+          [IMAGE-SVG] "LOGO_sollux_standard 3" #1:712 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":160,"height":44}} fills=fill_97d170e1
+          [FRAME] "Social media icons" #1:720 template=EL-5843db5d
+            [FRAME] "Circle button" #1:721 template=EL-8318b302
+              [IMAGE-SVG] "facebook" #1:722 template=EL-f1b0f0c9
+            [FRAME] "Circle button" #1:724 template=EL-8318b302
+              [IMAGE-SVG] "instagram" #1:725 template=EL-f1b0f0c9
+            [FRAME] "Circle button" #1:727 template=EL-8318b302
+              [IMAGE-SVG] "Tiktok" #1:728 template=EL-f1b0f0c9
+            [FRAME] "Circle button" #1:734 template=EL-8318b302
+              [IMAGE-SVG] "youtube" #1:735 template=EL-f1b0f0c9
+        [FRAME] "Links" #1:737 layout={"mode":"row","gap":"96px","sizing":{"horizontal":"hug","vertical":"hug"}}
+          [FRAME] "Column" #1:738 template=EL-f3e5e1f8
+            [TEXT] #1:739 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Moje zamówienia"
+            [FRAME] "Links" #1:740 template=EL-7eaa2a92
+              [FRAME] "Mini button" #1:741 template=EL-e487a1a2
+                [FRAME] "Link text" #1:742 template=EL-4fb8de08
+                  [TEXT] #1:743 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Status zamówienia"
+              [FRAME] "Mini button" #1:744 template=EL-e487a1a2
+                [FRAME] "Link text" #1:745 template=EL-4fb8de08
+                  [TEXT] #1:746 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Śledzenie przesyłki"
+              [FRAME] "Mini button" #1:747 template=EL-e487a1a2
+                [FRAME] "Link text" #1:748 template=EL-4fb8de08
+                  [TEXT] #1:749 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Chcę zareklamować produkt"
+              [FRAME] "Mini button" #1:750 template=EL-e487a1a2
+                [FRAME] "Link text" #1:751 template=EL-4fb8de08
+                  [TEXT] #1:752 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Informacje o wymianie"
+              [FRAME] "Mini button" #1:753 template=EL-e487a1a2
+                [FRAME] "Link text" #1:754 template=EL-4fb8de08
+                  [TEXT] #1:755 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Kontakt"
+          [FRAME] "Column" #1:756 template=EL-f3e5e1f8
+            [TEXT] #1:757 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Moje konto"
+            [FRAME] "Links" #1:758 template=EL-7eaa2a92
+              [FRAME] "Mini button" #1:759 template=EL-e487a1a2
+                [FRAME] "Link text" #1:760 template=EL-4fb8de08
+                  [TEXT] #1:761 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Zarejestruj się"
+              [FRAME] "Mini button" #1:762 template=EL-e487a1a2
+                [FRAME] "Link text" #1:763 template=EL-4fb8de08
+                  [TEXT] #1:764 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Koszyk"
+              [FRAME] "Mini button" #1:765 template=EL-e487a1a2
+                [FRAME] "Link text" #1:766 template=EL-4fb8de08
+                  [TEXT] #1:767 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Listy zakupowe"
+              [FRAME] "Mini button" #1:768 template=EL-e487a1a2
+                [FRAME] "Link text" #1:769 template=EL-4fb8de08
+                  [TEXT] #1:770 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Lista zakupionych produktów"
+              [FRAME] "Mini button" #1:771 template=EL-e487a1a2
+                [FRAME] "Link text" #1:772 template=EL-4fb8de08
+                  [TEXT] #1:773 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Historia transakcji"
+              [FRAME] "Mini button" #1:774 template=EL-e487a1a2
+                [FRAME] "Link text" #1:775 template=EL-4fb8de08
+                  [TEXT] #1:776 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Moje rabaty"
+          [FRAME] "Column" #1:777 template=EL-f3e5e1f8
+            [TEXT] #1:778 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Regulaminy"
+            [FRAME] "Links" #1:779 template=EL-7eaa2a92
+              [FRAME] "Mini button" #1:780 template=EL-e487a1a2
+                [FRAME] "Link text" #1:781 template=EL-4fb8de08
+                  [TEXT] #1:782 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Sposoby wysyłki"
+              [FRAME] "Mini button" #1:783 template=EL-e487a1a2
+                [FRAME] "Link text" #1:784 template=EL-4fb8de08
+                  [TEXT] #1:785 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Sposoby płatności"
+              [FRAME] "Mini button" #1:786 template=EL-e487a1a2
+                [FRAME] "Link text" #1:787 template=EL-4fb8de08
+                  [TEXT] #1:788 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Regulamin sklepu"
+              [FRAME] "Mini button" #1:789 template=EL-e487a1a2
+                [FRAME] "Link text" #1:790 template=EL-4fb8de08
+                  [TEXT] #1:791 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Polityka prywatności"
+              [FRAME] "Mini button" #1:792 template=EL-e487a1a2
+                [FRAME] "Link text" #1:793 template=EL-4fb8de08
+                  [TEXT] #1:794 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Polityka bezpieczeństwa"
+              [FRAME] "Mini button" #1:795 template=EL-e487a1a2
+                [FRAME] "Link text" #1:796 template=EL-4fb8de08
+                  [TEXT] #1:797 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Zmień ustawienia ciasteczek"
+          [FRAME] "Column" #1:798 template=EL-f3e5e1f8
+            [TEXT] #1:799 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Informacje"
+            [FRAME] "Links" #1:800 template=EL-7eaa2a92
+              [FRAME] "Mini button" #1:801 template=EL-e487a1a2
+                [FRAME] "Link text" #1:802 template=EL-4fb8de08
+                  [TEXT] #1:803 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="O nas"
+              [FRAME] "Mini button" #1:804 template=EL-e487a1a2
+                [FRAME] "Link text" #1:805 template=EL-4fb8de08
+                  [TEXT] #1:806 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="FAQ"
+              [FRAME] "Mini button" #1:807 template=EL-e487a1a2
+                [FRAME] "Link text" #1:808 template=EL-4fb8de08
+                  [TEXT] #1:809 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Kurs światła"
+              [FRAME] "Mini button" #1:810 template=EL-e487a1a2
+                [FRAME] "Link text" #1:811 template=EL-4fb8de08
+                  [TEXT] #1:812 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Inspiracje"
+              [FRAME] "Mini button" #1:813 template=EL-e487a1a2
+                [FRAME] "Link text" #1:814 template=EL-4fb8de08
+                  [TEXT] #1:815 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Marka premium"
+              [FRAME] "Mini button" #1:816 template=EL-e487a1a2
+                [FRAME] "Link text" #1:817 template=EL-4fb8de08
+                  [TEXT] #1:818 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Gwarancja"
+              [FRAME] "Mini button" #1:819 template=EL-e487a1a2
+                [FRAME] "Link text" #1:820 template=EL-4fb8de08
+                  [TEXT] #1:821 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Konfigurator 3D"
+          [FRAME] "Column" #1:822 template=EL-f3e5e1f8
+            [TEXT] #1:823 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Wpsółpraca"
+            [FRAME] "Links" #1:824 template=EL-7eaa2a92
+              [FRAME] "Mini button" #1:825 template=EL-e487a1a2
+                [FRAME] "Link text" #1:826 template=EL-4fb8de08
+                  [TEXT] #1:827 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Dla Architekta"
+              [FRAME] "Mini button" #1:828 template=EL-e487a1a2
+                [FRAME] "Link text" #1:829 template=EL-4fb8de08
+                  [TEXT] #1:830 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Modele 3D"
+              [FRAME] "Mini button" #1:831 template=EL-e487a1a2
+                [FRAME] "Link text" #1:832 template=EL-4fb8de08
+                  [TEXT] #1:833 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_f20e7a8e text="Dystrybucja"
+    [FRAME] "Bottom" #1:834 layout={"mode":"column","alignSelf":"stretch","padding":"0px 16px 16px","justifyContent":"center","alignItems":"stretch","gap":"10px","sizing":{"horizontal":"fill","vertical":"hug"}} fills=fill_658ab2fa
+      [FRAME] "Content" #1:835 layout={"mode":"row","alignSelf":"stretch","alignItems":"stretch","gap":"32px","sizing":{"horizontal":"fill","vertical":"hug"}} strokes=fill_427f1ed2 strokeWeight="1px 0px 0px"
+        [FRAME] "Płatności" #1:836 layout={"mode":"column","alignSelf":"stretch","padding":"32px 32px 32px 0px","gap":"24px","sizing":{"horizontal":"fill","vertical":"fill"}} strokes=fill_427f1ed2 strokeWeight="0px 1px 0px 0px"
+          [TEXT] #1:837 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Płatności i dostawy"
+          [FRAME] "Grid" #1:838 layout={"mode":"row","alignItems":"center","wrap":true,"gap":"8px","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":317,"height":80}}
+            [FRAME] "Payment+Delivery" #1:839 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:840 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:841 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"2a61b623417f4dcfc78ef5452e7416bcd9c683e7","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:842 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:843 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:844 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"1b9a0e54cb80d29bf8d7f710d2f5ada5cd5e77be","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:845 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:846 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:847 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"9dafb95f58fc724f94e19eadb093a5aff09fa865","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:848 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:849 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:850 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"dffcd089b076e9e849309bda3c96d4e2a4e515d7","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:851 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:852 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:853 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"1c599adc9dda5e9c9436f50d853739e2f123ddcd","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:854 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:855 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:856 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"ff29512c03c31d89b610b8d5847e9ab35069f88b","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:857 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:858 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:859 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"0da1021ccd840789a10b6115d0a9553db194c0c2","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:860 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:861 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:862 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"80e9f30976d4f800642367d725f108e1228dd230","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:863 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:864 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:865 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"f76b826595206c6dd04c595fe19a62fb68890554","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [FRAME] "Payment+Delivery" #1:866 template=EL-c3dfef0a
+              [FRAME] "Placeholder logo" #1:867 template=EL-340bdef0
+                [FRAME] "Płatności+Dostawcy" #1:868 layout=layout_7a36eabd fills=[{"type":"IMAGE","imageRef":"19039d9288fcf40c88daa99cf7860913ed8d835b","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+        [FRAME] "Nagrody" #1:869 layout=layout_e4638b48 strokes=fill_427f1ed2 strokeWeight="0px 1px 0px 0px"
+          [TEXT] #1:870 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Nagrody"
+          [FRAME] #1:871 layout={"mode":"row","wrap":true,"gap":"3px","sizing":{"horizontal":"fixed","vertical":"hug"},"dimensions":{"width":294}}
+            [RECTANGLE] "Dg_icon 2" #1:872 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":96,"height":44}} fills=[{"type":"IMAGE","imageRef":"f6bc5a3a9d04705c24e38c32218ce11e44ff3749","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [RECTANGLE] "orly-oswietlenia 2" #1:873 layout=layout_10f7d0db fills=[{"type":"IMAGE","imageRef":"684d8d783f512c21e2b4e9047e71f67a62652787","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [RECTANGLE] "e-gazele-biznesu-2021 2" #1:874 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":94,"height":43}} fills=[{"type":"IMAGE","imageRef":"506ee65e652cfaa5e44b5530c1ef9b073283ebc8","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [RECTANGLE] "solidna-firma-2021 2" #1:875 layout=layout_10f7d0db fills=[{"type":"IMAGE","imageRef":"3c49cd22be1cdf4d225aff7ab3164f61ce3f34d6","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [RECTANGLE] "polska-gwarancja-jakosci 2" #1:876 layout=layout_10f7d0db fills=[{"type":"IMAGE","imageRef":"841ba6c735a17f6d821463c172c0b47e9c67e3f3","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+            [RECTANGLE] "firma-godna-zaufania 2" #1:877 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":51,"height":42}} fills=[{"type":"IMAGE","imageRef":"6c3d09e26c8056557fb24bff085fef6607da1fe8","scaleMode":"FILL","objectFit":"cover","isBackground":false,"imageDownloadArguments":{"needsCropping":false,"requiresImageDimensions":false}}]
+        [FRAME] "Nasze sklepy" #1:878 layout=layout_e4638b48
+          [TEXT] #1:879 layout=layout_56d3c81c fills=fill_e4377e4e textStyle=style_423d6344 text="Nasze sklepy"
+          [FRAME] "Flags" #1:880 template=EL-235879b0
+            [FRAME] "flag" #1:881 template=EL-2c439e41
+              [FRAME] "Flag" #1:882 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:883 template=EL-762d5cce
+            [FRAME] "flag" #1:886 template=EL-2c439e41
+              [FRAME] "Flag" #1:887 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:888 template=EL-762d5cce
+            [FRAME] "flag" #1:892 template=EL-2c439e41
+              [FRAME] "Flag" #1:893 template=EL-ab17c1df
+                [FRAME] "Flags" #1:894 template=EL-ab17c1df
+                  [IMAGE-SVG] "photo [Vectorized]" #1:895 template=EL-762d5cce
+            [FRAME] "flag" #1:900 template=EL-2c439e41
+              [FRAME] "Flag" #1:901 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:902 template=EL-762d5cce
+            [FRAME] "flag" #1:906 template=EL-2c439e41
+              [FRAME] "Flag" #1:907 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:908 template=EL-762d5cce
+            [FRAME] "flag" #1:912 template=EL-2c439e41
+              [FRAME] "Flag" #1:913 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:914 template=EL-762d5cce
+            [FRAME] "flag" #1:932 template=EL-2c439e41
+              [FRAME] "Flag" #1:933 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:934 template=EL-762d5cce
+            [FRAME] "flag" #1:938 template=EL-2c439e41
+              [FRAME] "Flag" #1:939 template=EL-ab17c1df
+                [IMAGE-SVG] "Flags" #1:940 template=EL-762d5cce
+    [FRAME] "Caption" #1:946 layout={"mode":"column","alignSelf":"stretch","padding":"32px 24px","justifyContent":"center","alignItems":"stretch","gap":"48px","sizing":{"horizontal":"fill","vertical":"hug"}} fills=fill_658ab2fa
+      [FRAME] "Content" #1:947 template=EL-bc40306a
+        [FRAME] "info VAT" #1:948 layout={"mode":"row","alignSelf":"stretch","alignItems":"center","gap":"32px","sizing":{"horizontal":"fill","vertical":"hug"}}
+          [TEXT] #1:949 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="W sklepie prezentujemy ceny brutto \\(z VAT\\). Stawki VAT dla konsumentów z kraju: Polska."
+          [IMAGE-SVG] "Divider" #1:950 layout={"mode":"none","sizing":{"horizontal":"fill","vertical":"fixed"},"dimensions":{"height":0}} strokes=fill_427f1ed2 strokeWeight=1px
+          [FRAME] "Logotypy" #1:951 template=EL-235879b0
+            [IMAGE-SVG] #1:952 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":98,"height":36}}
+            [IMAGE-SVG] "suparfair_IdoSellShop_black 1" #1:967 layout={"mode":"none","sizing":{"horizontal":"fixed","vertical":"fixed"},"dimensions":{"width":66,"height":36}} fills=fill_97d170e1 borderRadius=2px
+        [FRAME] "Shop contact" #1:990 layout={"mode":"row","alignSelf":"stretch","gap":"24px","sizing":{"horizontal":"fill","vertical":"hug"}}
+          [TEXT] #1:991 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="NIP: 6070082443"
+          [FRAME] "Tel" #1:992 layout={"mode":"row","alignItems":"center","gap":"16px","sizing":{"horizontal":"hug","vertical":"hug"}}
+            [FRAME] "Mini button" #1:993 template=EL-e487a1a2
+              [FRAME] "Link text" #1:994 template=EL-4fb8de08
+                [TEXT] #1:995 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="+48 668 806 323"
+            [TEXT] #1:996 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="\\(Pn - Pt 7:00 - 15:00\\)"
+          [FRAME] "Mini button" #1:997 template=EL-e487a1a2
+            [FRAME] "Link text" #1:998 template=EL-4fb8de08
+              [TEXT] #1:999 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="sklep@sollux.pl"
+          [TEXT] #1:1000 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="Sollux Lighting Sp. z o.o."
+          [TEXT] #1:1001 layout=layout_177c5efc fills=fill_e4377e4e textStyle=style_b36fe62e text="Władysława Łokietka 35, 64-840 Budzyń \\(POLSKA\\)"
