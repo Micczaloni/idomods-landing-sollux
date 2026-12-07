@@ -1,6 +1,6 @@
 # Rozmowa z AI
 
-Pełny zapis pracy z AI nad zadaniem.
+Zapis sesji Claude Code z pracy nad zadaniem.
 
 ## Zawartość
 
@@ -16,8 +16,6 @@ Pełny zapis pracy z AI nad zadaniem.
 | `rozmowa-czytelna.md` | Wersja do czytania: moje wiadomości, odpowiedzi Claude, pytania i plany, lista wywołanych narzędzi |
 
 Każda linia JSONL to jeden wpis: wiadomości, wywołania narzędzi i serwerów MCP, wyniki komend oraz informacje o środowisku. Listę dostępnych skilli, serwerów MCP i narzędzi zawierają wpisy `attachment` typu `skill_listing`, `mcp_instructions_delta` i `deferred_tools_delta`.
-
-`planowanie-claude-chat.json` - rozmowa z Claude (claude.ai), w której planowałem kolejne kroki i przeglądałem wyniki Claude Code przed akceptacją.
 
 ## Środowisko
 
