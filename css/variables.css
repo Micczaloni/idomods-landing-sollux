@@ -13,6 +13,7 @@
   --c-accent: #f2bf25;         /* CTA hero, aktywny segment progressu */
   --c-accent-hover: #f6cf5a;   /* uzupełnienie: hover żółtego CTA (brak w Figmie) */
   --c-border: #e7e7e7;
+  --c-placeholder: #6b6b6b;    /* uzupełnienie: placeholder na białym tle, 5,3:1 */
   --c-progress-idle: rgba(231, 231, 231, 0.5);
   --c-btn-hover: #4a4a4a;      /* komentarz „Kafelki” */
   --c-glass-20: rgba(16, 16, 17, 0.2);

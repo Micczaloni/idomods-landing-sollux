@@ -68,6 +68,7 @@ CSS jest podzielony na pliki per sekcja, a JS na pliki per komponent. Każdy skr
 - **Menu rozwijane** (Lampy, Kolory, Pomieszczenia) nie są zaprojektowane w Figmie. Są zwykłymi linkami, a strzałka jest tylko dekoracją i występuje wyłącznie na desktopie.
 - Poniżej 1280 px linki i wyszukiwarka (na mobile) są w panelu off-canvas pod hamburgerem. Panel ma `role="dialog"`, pułapkę fokusu i zamykanie przez Esc, a atrybuty dialogu są ustawiane tylko wtedy, gdy panel jest otwarty.
 - Od 1280 px linki wracają do paska, a od 1600 px odstępy i etykieta „Stwórz swoją lampę” są jak w Figmie.
+- **Wyszukiwarka wygląda jak jedno pole.** Input nie ma natywnego wyglądu (`appearance: none`, bez krzyżyka), więc Chrome i Firefox wyglądają tak samo. Nie ma też własnej ramki ani pierścienia. Fokus pokazuje tylko pigułka, przez `.search:has(input:focus-visible)`. Lupa przy Tabie ma własny pierścień, a pigułka wtedy żadnego. Placeholder „Czego szukasz?” ma kolor z Figmy, a po wejściu w pole i w panelu mobilnym szary `#6B6B6B` (5,3:1 na bieli). Dla czytników jest ukryty label „Szukaj produktów”.
 - Ikony headera są w inline'owym sprite SVG (`<symbol>` + `<use>`), żeby dziedziczyły `currentColor` przy zmianie koloru na hover.
 - **Przyciemnienie pod paskiem to świadome odstępstwo** (kontrast): miękki gradient od 50% `#101011` u góry do zera. Szczegóły są w sekcji [Dostępność](#dostępność).
 
