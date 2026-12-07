@@ -59,6 +59,7 @@ CSS jest podzielony na pliki per sekcja, a JS na pliki per komponent. Każdy skr
 
 - **RWD jest interpretacją.** Makieta zawiera tylko widok desktop 1920 px. Widoki 375 / 768 / 1024 / 1280+ zostały zaprojektowane samodzielnie (mobile-first, `min-width`), z zachowaniem hierarchii i odstępów z desktopu.
 - **Treść jest zgodna z projektem.** Poprawione zostały tylko literówki: „Pobierz aplikacje” → „Pobierz aplikację”, „Wpsółpraca” → „Współpraca”.
+- **Kontener:** treść ma maks. 1600 px, a margines boczny to co najmniej 16 px (navbar, value props, kafelki, stopka). Przy 1920 px margines wynosi 160 px, przy 1700 px 50 px, a przy 1640 px 20 px. Wyjątkiem jest tekst w hero: zaczyna się zawsze za lewą strzałką slidera (strzałka 48 px + 24 px odstępu). Przy 1920 px wypada to na 160 px, czyli tak jak w Figmie, a przy węższych ekranach tekst nie wchodzi pod strzałkę.
 - Linki bez docelowych adresów mają `href="#"`.
 - Wszystkie efekty hover działają tylko przy `(hover: hover)`, więc na dotyku nie „zostają” po tapnięciu.
 
@@ -263,6 +264,7 @@ Projekt powstał we współpracy z **Claude Code** (agent w VS Code) i serwerem 
 - **Weryfikacja wyników nie opierała się na deklaracjach AI, tylko na pomiarach:**
   - **zrzuty ekranu** z Chrome przez DevTools Protocol w 375 / 768 / 1024 / 1280 / 1366 / 1920 px;
   - **zgodność z Figmą przy 1920 px**: render całej ramki z Figmy (PNG) porównany ze zrzutem całej strony sekcja po sekcji. Porównanie objęło nakładki, powiększone wycinki obok siebie i automatyczny pomiar ramek tekstu i elementów. Spisane zostały wszystkie różnice powyżej 4 px oraz różnice koloru i treści. Po poprawkach wysokość strony (4048 px), położenie sekcji i stopka zgadzają się do 1–2 px. Świadome odstępstwa opisano wyżej;
+  - **porównanie z danymi Figma MCP**: 762 właściwości dla 236 elementów (pozycja, wymiary, padding, gap, font-size, line-height, letter-spacing, kolor), mierzone przy 1920 px przez `getBoundingClientRect` i `getComputedStyle`. Wartości odniesienia pochodzą z danych ramki z Figma MCP i z renderu PNG. Jedyna różnica to margines boczny: dane pokazują padding 16 px bez ograniczenia szerokości, które Figma MCP pomija, a render pokazuje kontener 1600 px;
   - **różnica pikseli** nakładek lamp względem tła, przy wyrównaniu i przy skrajnym wychyleniu;
   - **kontrast** liczony per piksel wzorem WCAG (tabele wyżej), także dla wszystkich klatek pętli shadera;
   - **testy zachowania** wykonywane skryptem w przeglądarce:
